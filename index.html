@@ -1,0 +1,3168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TYSA — Análisis de Costos Warren PA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* TYSA brand palette (oficial brandbook) */
+    --tysa-yellow-green: #B2E67B;   /* Crayola Yellow-Green */
+    --tysa-chinese-white: #DFF4E0;  /* Chinese White */
+    --tysa-green: #19B269;          /* Crayola Green */
+    --tysa-phthalo: #123329;        /* Phthalo Green (dark) */
+    --tysa-black: #000000;
+
+    /* App tokens derived from TYSA palette */
+    --bg: #F4FAEF;
+    --surface: #FFFFFF;
+    --surface-2: #F0F7E8;
+    --surface-3: #E5F1D9;
+    --border: #D4E5C5;
+    --border-strong: #A5C485;
+    --text: #123329;
+    --text-2: #4A5C52;
+    --text-3: #7A8A82;
+    --accent: #19B269;
+    --accent-dark: #0F8A50;
+    --accent-soft: #DFF4E0;
+    --accent-light: #B2E67B;
+    --positive: #19B269;
+    --positive-soft: #DFF4E0;
+    --negative: #A12525;
+    --negative-soft: #F8E9E9;
+    --info: #123329;
+    --info-soft: #DFF4E0;
+    --warning: #8A6500;
+    --shadow-sm: 0 1px 2px rgba(18,51,41,0.06);
+    --shadow: 0 2px 8px rgba(18,51,41,0.08);
+    --radius: 6px;
+    --radius-lg: 10px;
+    --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+  }
+  body {
+    font-family: 'Archivo', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    padding: 0 0 64px;
+  }
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+
+  /* Brand banner (dark TYSA) */
+  .brand-banner {
+    background: var(--tysa-phthalo);
+    color: #FFFFFF;
+    padding: 18px 0;
+    margin-bottom: 16px;
+  }
+  .brand-banner-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .brand-mark {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .tysa-symbol {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    color: var(--tysa-yellow-green);
+  }
+  .brand-text .wordmark {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 800;
+    font-size: 28px;
+    letter-spacing: 3px;
+    line-height: 1;
+    color: #FFFFFF;
+  }
+  .brand-text .tagline {
+    font-family: 'Archivo', sans-serif;
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    color: var(--tysa-yellow-green);
+    margin-top: 6px;
+    font-weight: 400;
+  }
+  .brand-banner-meta {
+    text-align: right;
+    font-size: 11px;
+    color: var(--tysa-yellow-green);
+    line-height: 1.7;
+  }
+  .brand-banner-meta .label {
+    color: rgba(223, 244, 224, 0.6);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 9px;
+    font-weight: 500;
+    margin-right: 6px;
+  }
+  .brand-banner-meta .val { color: #FFFFFF; font-weight: 500; }
+
+  /* Project header (below brand banner) */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 18px;
+  }
+  .header h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+  .header .sub {
+    color: var(--text-2);
+    font-size: 13px;
+    margin-top: 2px;
+  }
+  .header-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  .header-pill::before {
+    content: "";
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+  }
+
+  /* Section blocks */
+  .section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    margin-bottom: 16px;
+    overflow: hidden;
+  }
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface-2);
+  }
+  .section-header h2 {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text);
+  }
+  .section-header .hint {
+    color: var(--text-3);
+    font-size: 12px;
+  }
+  .section-body { padding: 18px; }
+
+  /* Metric cards (top) */
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 700px) {
+    .metrics { grid-template-columns: 1fr; }
+  }
+  .metric {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 16px 18px;
+    position: relative;
+    overflow: hidden;
+  }
+  .metric .label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-3);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .metric .value {
+    font-family: var(--mono);
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+  .metric .delta {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-2);
+    margin-top: 4px;
+  }
+  .metric.profit .value { color: var(--positive); }
+  .metric.profit.loss .value { color: var(--negative); }
+  .metric.income .value { color: var(--info); }
+  .metric .accent-bar {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--accent);
+  }
+  .metric .accent-bar.info { background: var(--info); }
+  .metrics.revenue { margin-bottom: 12px; }
+
+  /* Google Sheets sync section */
+  .gsheet-grid {
+    display: grid;
+    grid-template-columns: 180px 1fr auto;
+    gap: 14px;
+    align-items: end;
+  }
+  @media (max-width: 760px) {
+    .gsheet-grid { grid-template-columns: 1fr; }
+  }
+  .gsheet-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .gsheet-field label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-2);
+    font-weight: 600;
+  }
+  .gsheet-field.flex-grow { min-width: 0; }
+  .gsheet-action {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .gsheet-action button {
+    height: 36px;
+    padding: 0 18px;
+    white-space: nowrap;
+  }
+  .gsheet-action button.sm { height: 28px; padding: 0 12px; font-size: 11px; }
+  .sync-status-ok { color: var(--positive); font-weight: 500; }
+  .sync-status-err { color: var(--negative); font-weight: 500; }
+  .sync-status-loading { color: var(--info); font-weight: 500; }
+
+  /* Week badge in costs header */
+  .week-badge {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    margin-left: 10px;
+    vertical-align: middle;
+  }
+
+  /* Variables grid */
+  .var-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 14px;
+  }
+  .var {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .var label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-2);
+    font-weight: 600;
+  }
+  .var-input {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    overflow: hidden;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .var-input:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  .var-input .prefix,
+  .var-input .suffix {
+    padding: 0 8px;
+    color: var(--text-3);
+    font-size: 12px;
+    font-family: var(--mono);
+    background: var(--surface-2);
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+  }
+  .var-input .prefix { border-right: 1px solid var(--border); }
+  .var-input .suffix { border-left: 1px solid var(--border); }
+  .var-input input {
+    border: 0;
+    outline: 0;
+    background: transparent;
+    padding: 8px 10px;
+    font: inherit;
+    font-family: var(--mono);
+    font-weight: 500;
+    width: 100%;
+    color: var(--text);
+  }
+
+  /* Cost table */
+  .table-wrap {
+    overflow-x: auto;
+  }
+  table.costs {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  table.costs thead th {
+    background: var(--surface-2);
+    text-align: left;
+    padding: 10px 12px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-2);
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  table.costs tbody td {
+    padding: 6px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  table.costs tbody tr:last-child td { border-bottom: 0; }
+  table.costs tbody tr:hover { background: var(--surface-2); }
+  table.costs td.num,
+  table.costs th.num { text-align: right; font-family: var(--mono); }
+  table.costs td.actions {
+    text-align: center;
+    width: 40px;
+  }
+  table.costs input.cell {
+    border: 1px solid transparent;
+    background: transparent;
+    padding: 6px 8px;
+    width: 100%;
+    font: inherit;
+    color: var(--text);
+    border-radius: 4px;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  table.costs input.cell:hover { background: var(--surface-3); }
+  table.costs input.cell:focus {
+    outline: 0;
+    border-color: var(--accent);
+    background: var(--surface);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  table.costs input.cell.num {
+    text-align: right;
+    font-family: var(--mono);
+    font-weight: 500;
+  }
+  table.costs td.computed {
+    color: var(--text);
+    font-weight: 500;
+    font-family: var(--mono);
+    text-align: right;
+    padding-right: 16px;
+  }
+  table.costs select.cell-select {
+    border: 1px solid transparent;
+    background: transparent;
+    padding: 5px 6px;
+    width: 100%;
+    font: inherit;
+    font-size: 12px;
+    color: var(--text);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  table.costs select.cell-select:hover { background: var(--surface-3); }
+  table.costs select.cell-select:focus {
+    outline: 0;
+    border-color: var(--accent);
+    background: var(--surface);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  table.costs input.cell.readonly {
+    color: var(--text-2);
+    cursor: not-allowed;
+  }
+  table.costs input.cell.readonly:hover { background: transparent; }
+  .auto-badge {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    font-size: 9px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 1px 5px;
+    border-radius: 3px;
+    margin-left: 4px;
+    vertical-align: middle;
+  }
+  .formula-note {
+    background: var(--info-soft);
+    border-top: 1px solid var(--border);
+    padding: 10px 18px;
+    font-size: 12px;
+    color: var(--text-2);
+    line-height: 1.6;
+  }
+  .formula-note strong { color: var(--info); font-weight: 600; }
+  .formula-note code {
+    font-family: var(--mono);
+    background: var(--surface);
+    padding: 1px 5px;
+    border-radius: 3px;
+    border: 1px solid var(--border);
+    font-size: 11px;
+  }
+  table.costs tfoot td {
+    background: var(--surface-2);
+    padding: 12px;
+    font-weight: 600;
+    border-top: 2px solid var(--border-strong);
+    font-family: var(--mono);
+  }
+  table.costs tfoot td.label {
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    font-family: 'Archivo', sans-serif;
+  }
+  .row-num {
+    width: 28px;
+    text-align: center;
+    color: var(--text-3);
+    font-family: var(--mono);
+    font-size: 11px;
+  }
+
+  /* Summary table (resumen) */
+  table.summary {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  table.summary th, table.summary td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  table.summary thead th {
+    background: var(--surface-2);
+    text-align: right;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 11px;
+    color: var(--text-2);
+    font-weight: 600;
+  }
+  table.summary thead th:first-child { text-align: left; }
+  table.summary tbody td {
+    text-align: right;
+    font-family: var(--mono);
+    font-weight: 500;
+  }
+  table.summary tbody td:first-child {
+    text-align: left;
+    font-family: 'Archivo', sans-serif;
+    font-weight: 400;
+    color: var(--text-2);
+  }
+  table.summary tbody tr.highlight td {
+    background: var(--positive-soft);
+    color: var(--positive);
+    font-weight: 600;
+  }
+  table.summary tbody tr.highlight td:first-child {
+    color: var(--positive);
+    font-weight: 600;
+  }
+  table.summary tbody tr.highlight.loss td {
+    background: var(--negative-soft);
+    color: var(--negative);
+  }
+  table.summary tbody tr.highlight.loss td:first-child {
+    color: var(--negative);
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: var(--radius);
+    transition: all 0.15s;
+  }
+  .btn:hover {
+    border-color: var(--border-strong);
+    background: var(--surface-2);
+  }
+  .btn.primary {
+    background: var(--tysa-phthalo);
+    color: #FFFFFF;
+    border-color: var(--tysa-phthalo);
+  }
+  .btn.primary:hover { background: #1c4838; }
+  .btn.accent {
+    background: var(--accent);
+    color: #FFFFFF;
+    border-color: var(--accent);
+  }
+  .btn.accent:hover { background: var(--accent-dark); }
+  .btn.ghost {
+    background: transparent;
+    border-color: transparent;
+    color: var(--text-2);
+  }
+  .btn.ghost:hover { background: var(--surface-3); color: var(--text); }
+  .btn.danger {
+    color: var(--negative);
+  }
+  .btn.danger:hover {
+    background: var(--negative-soft);
+    border-color: var(--negative);
+  }
+  .btn.sm { padding: 4px 10px; font-size: 12px; }
+  .btn .icon { font-size: 14px; line-height: 1; }
+  .btn-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* Icon button (for delete) */
+  .icon-btn {
+    width: 24px; height: 24px;
+    border-radius: 4px;
+    border: 0;
+    background: transparent;
+    color: var(--text-3);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    font-size: 14px;
+    transition: all 0.15s;
+  }
+  .icon-btn:hover {
+    background: var(--negative-soft);
+    color: var(--negative);
+  }
+
+  /* Two-column grid (variables + chart) */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 900px) {
+    .two-col { grid-template-columns: 1fr; }
+  }
+
+  /* Chart */
+  .chart-wrap {
+    position: relative;
+    height: 320px;
+    width: 100%;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--tysa-phthalo);
+    color: #FFFFFF;
+    padding: 10px 18px;
+    border-radius: var(--radius);
+    font-size: 13px;
+    font-weight: 500;
+    box-shadow: 0 4px 16px rgba(18,51,41,0.25);
+    opacity: 0;
+    transition: all 0.25s;
+    pointer-events: none;
+    z-index: 1000;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  .toast.success { background: var(--positive); }
+  .toast.error { background: var(--negative); }
+
+  /* File input (hidden) */
+  input[type="file"] { display: none; }
+
+  /* Modal */
+  .modal-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(20,24,28,0.45);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 20px;
+  }
+  .modal-bg.show { display: flex; }
+  .modal {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    max-width: 540px;
+    width: 100%;
+    max-height: 90vh;
+    overflow: auto;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+  }
+  .modal-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .modal-header h3 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .modal-body { padding: 20px; }
+  .modal-footer {
+    padding: 14px 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    background: var(--surface-2);
+  }
+  textarea.paste-area {
+    width: 100%;
+    min-height: 200px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-family: var(--mono);
+    font-size: 12px;
+    resize: vertical;
+  }
+  textarea.paste-area:focus {
+    outline: 0;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  .helper {
+    color: var(--text-2);
+    font-size: 12px;
+    margin-bottom: 10px;
+  }
+
+  /* Margin badge */
+  .margin-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .margin-badge.positive {
+    background: var(--positive-soft);
+    color: var(--positive);
+  }
+  .margin-badge.negative {
+    background: var(--negative-soft);
+    color: var(--negative);
+  }
+
+  /* Footer actions */
+  .footer-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .footer-meta {
+    font-size: 11px;
+    color: var(--text-3);
+  }
+</style>
+</head>
+<body>
+
+<!-- Brand banner (TYSA dark) -->
+<div class="brand-banner">
+  <div class="brand-banner-inner">
+    <div class="brand-mark">
+      <svg class="tysa-symbol" viewBox="-40 -40 80 80" xmlns="http://www.w3.org/2000/svg" aria-label="TYSA logo">
+        <defs>
+          <path id="tysa-blade" d="M -0.17,-1.99 L -0.03,-4.43 L 0.51,-6.84 L 1.44,-9.17 L 2.75,-11.39 L 4.42,-13.43 L 6.44,-15.27 L 8.77,-16.85 L 11.40,-18.14 L 14.29,-19.11 L 17.39,-19.71 L 20.68,-19.92 L 24.10,-19.72 L 27.62,-19.08 L 31.18,-18.00 L 14.53,-30.26 L 12.31,-28.61 L 10.26,-26.82 L 8.37,-24.92 L 6.66,-22.91 L 5.13,-20.80 L 3.79,-18.62 L 2.63,-16.36 L 1.67,-14.04 L 0.90,-11.68 L 0.34,-9.28 L -0.03,-6.86 L -0.20,-4.42 L -0.17,-1.99 Z"/>
+        </defs>
+        <g fill="currentColor">
+          <use href="#tysa-blade" transform="rotate(0)"/>
+          <use href="#tysa-blade" transform="rotate(51.428)"/>
+          <use href="#tysa-blade" transform="rotate(102.857)"/>
+          <use href="#tysa-blade" transform="rotate(154.286)"/>
+          <use href="#tysa-blade" transform="rotate(205.714)"/>
+          <use href="#tysa-blade" transform="rotate(257.143)"/>
+          <use href="#tysa-blade" transform="rotate(308.571)"/>
+        </g>
+      </svg>
+      <div class="brand-text">
+        <div class="wordmark">TYSA</div>
+        <div class="tagline">TECNOLOGÍA Y SERVICIOS ASOCIADOS</div>
+      </div>
+    </div>
+    <div class="brand-banner-meta">
+      <div><span class="label">Cliente</span><span class="val">Verizon / Lamberts</span></div>
+      <div><span class="label">Vendor #</span><span class="val">A80313</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- Project header -->
+  <header class="header">
+    <div>
+      <h1>Análisis de costos &amp; utilidades</h1>
+      <div class="sub">Warren PA — Doublewood · Pole transfer &amp; remove</div>
+    </div>
+    <span class="header-pill">Proyecto activo</span>
+  </header>
+
+  <!-- Headline metrics -->
+  <div class="metrics revenue">
+    <div class="metric income" id="metric-rev-day">
+      <div class="accent-bar info"></div>
+      <div class="label">Ingreso / día</div>
+      <div class="value" id="rev-day">$0</div>
+      <div class="delta" id="rev-day-detail">— postes</div>
+    </div>
+    <div class="metric income" id="metric-rev-week">
+      <div class="accent-bar info"></div>
+      <div class="label">Ingreso / semana</div>
+      <div class="value" id="rev-week">$0</div>
+      <div class="delta" id="rev-week-detail">— postes</div>
+    </div>
+    <div class="metric income" id="metric-rev-month">
+      <div class="accent-bar info"></div>
+      <div class="label">Ingreso / mes</div>
+      <div class="value" id="rev-month">$0</div>
+      <div class="delta" id="rev-month-detail">— postes</div>
+    </div>
+  </div>
+
+  <div class="metrics">
+    <div class="metric profit" id="metric-day">
+      <div class="accent-bar"></div>
+      <div class="label">Utilidad / día</div>
+      <div class="value" id="profit-day">$0</div>
+      <div class="delta" id="margin-day">— %</div>
+    </div>
+    <div class="metric profit" id="metric-week">
+      <div class="accent-bar"></div>
+      <div class="label">Utilidad / semana</div>
+      <div class="value" id="profit-week">$0</div>
+      <div class="delta" id="margin-week">— %</div>
+    </div>
+    <div class="metric profit" id="metric-month">
+      <div class="accent-bar"></div>
+      <div class="label">Utilidad / mes</div>
+      <div class="value" id="profit-month">$0</div>
+      <div class="delta" id="margin-month">— %</div>
+    </div>
+  </div>
+
+  <!-- Variables + Chart -->
+  <div class="two-col">
+    <div class="section">
+      <div class="section-header">
+        <h2>Variables del proyecto</h2>
+        <span class="hint">Editables</span>
+      </div>
+      <div class="section-body">
+        <div class="var-grid">
+          <div class="var">
+            <label for="v-cuadrillas">Cuadrillas</label>
+            <div class="var-input">
+              <input id="v-cuadrillas" type="number" min="0" step="1" value="1" data-var>
+              <span class="suffix">und</span>
+            </div>
+          </div>
+          <div class="var">
+            <label for="v-personas">Personas / cuadrilla</label>
+            <div class="var-input">
+              <input id="v-personas" type="number" min="0" step="1" value="3" data-var>
+              <span class="suffix">und</span>
+            </div>
+          </div>
+          <div class="var">
+            <label for="v-postes">Postes / semana</label>
+            <div class="var-input">
+              <input id="v-postes" type="number" min="0" step="1" value="70" data-var>
+              <span class="suffix">und</span>
+            </div>
+          </div>
+          <div class="var">
+            <label for="v-valor">Valor por poste</label>
+            <div class="var-input">
+              <span class="prefix">$</span>
+              <input id="v-valor" type="number" min="0" step="1" value="266" data-var>
+            </div>
+          </div>
+          <div class="var">
+            <label for="v-dias-costo">Días costo / semana</label>
+            <div class="var-input">
+              <input id="v-dias-costo" type="number" min="1" max="7" step="1" value="7" data-var>
+              <span class="suffix">días</span>
+            </div>
+          </div>
+          <div class="var">
+            <label for="v-semanas">Semanas / mes</label>
+            <div class="var-input">
+              <input id="v-semanas" type="number" min="1" step="1" value="4" data-var>
+              <span class="suffix">sem</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <h2>Distribución de costos / mes</h2>
+        <span class="hint" id="chart-hint">—</span>
+      </div>
+      <div class="section-body">
+        <div class="chart-wrap">
+          <canvas id="cost-chart" role="img" aria-label="Gráfico de distribución de costos mensuales por categoría"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Google Sheets sync -->
+  <div class="section">
+    <div class="section-header">
+      <h2>Sincronización con Google Sheet</h2>
+      <span class="hint" id="sync-status">No sincronizado</span>
+    </div>
+    <div class="section-body">
+      <p class="helper" style="margin-bottom:14px">
+        El dashboard se conecta automáticamente con tu Google Sheet. Cualquier persona del equipo que abra este dashboard verá los datos actualizados al darle clic a "Sincronizar".
+      </p>
+      <div class="gsheet-grid">
+        <div class="gsheet-field">
+          <label for="g-semana">Semana activa</label>
+          <div class="var-input">
+            <input id="g-semana" type="number" min="1" max="53" value="20">
+            <span class="suffix">sem</span>
+          </div>
+        </div>
+        <div class="gsheet-field flex-grow">
+          <label for="g-url">URL del Google Sheet</label>
+          <div class="var-input">
+            <input id="g-url" type="text" placeholder="https://docs.google.com/spreadsheets/d/..." value="https://docs.google.com/spreadsheets/d/1yhOCxwGrUJc1fKGgJF-GzVEcA4-QH5T9/edit">
+          </div>
+        </div>
+        <div class="gsheet-field gsheet-action" style="flex-direction:row;gap:8px">
+          <button class="btn accent" id="btn-sync" onclick="importFromGSheet()" style="height:36px">
+            <span class="icon">⟳</span> Sincronizar
+          </button>
+          <input type="file" id="sheet-file" accept=".xlsx,.xls" style="display:none" onchange="onSheetFileUpload(event)">
+          <button class="btn" onclick="document.getElementById('sheet-file').click()" style="height:36px" title="Sube el archivo .xlsx descargado del Google Sheet">
+            <span class="icon">↑</span> Subir Excel
+          </button>
+        </div>
+      </div>
+      <p class="helper" style="margin-top:12px;font-size:11px;color:var(--text-3)">
+        💡 <strong>Importante</strong>: el sheet debe estar compartido como <em>"Cualquiera con el enlace puede ver"</em>. Para configurar: en Google Sheets → Compartir → Acceso general → "Cualquiera con el enlace" → Lector.
+      </p>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header">
+      <h2>Costos operativos <span class="week-badge" id="current-week-badge">Semana 20</span></h2>
+      <div class="btn-row">
+        <button class="btn sm" onclick="addCostRow()"><span class="icon">+</span> Agregar línea</button>
+        <button class="btn sm" onclick="openImport()"><span class="icon">↑</span> Importar Excel</button>
+        <button class="btn sm" onclick="openPaste()"><span class="icon">⊞</span> Pegar datos</button>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="costs">
+        <thead>
+          <tr>
+            <th class="row-num">#</th>
+            <th>Descripción</th>
+            <th style="width:100px">Tipo</th>
+            <th class="num" style="width:80px">Cantidad</th>
+            <th class="num" style="width:130px">Costo / día / und</th>
+            <th class="num" style="width:110px">Total / día</th>
+            <th class="num" style="width:120px">Total / semana</th>
+            <th class="num" style="width:120px">Total / mes</th>
+            <th class="actions"></th>
+          </tr>
+        </thead>
+        <tbody id="cost-body"></tbody>
+        <tfoot>
+          <tr>
+            <td></td>
+            <td class="label">Total costos</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td class="num" id="total-day">$0</td>
+            <td class="num" id="total-week">$0</td>
+            <td class="num" id="total-month">$0</td>
+            <td></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+    <div class="formula-note">
+      <strong>Foreman / Director:</strong> el costo escala automáticamente con los postes/semana. Cambia a "Fijo" si quieres editar el valor manualmente.
+    </div>
+  </div>
+
+  <!-- Summary -->
+  <div class="section">
+    <div class="section-header">
+      <h2>Resumen financiero</h2>
+      <span class="hint">Producción × ingreso − costos</span>
+    </div>
+    <div class="section-body" style="padding:0">
+      <table class="summary">
+        <thead>
+          <tr>
+            <th>Concepto</th>
+            <th>Día</th>
+            <th>Semana</th>
+            <th>Mes</th>
+          </tr>
+        </thead>
+        <tbody id="summary-body">
+          <!-- filled by JS -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Footer actions -->
+  <div class="footer-actions">
+    <div class="btn-row">
+      <button class="btn primary" onclick="exportToPDF()"><span class="icon">↓</span> Exportar PDF</button>
+      <button class="btn" onclick="exportToExcel()"><span class="icon">↓</span> Exportar Excel</button>
+      <button class="btn" onclick="exportToCSV()"><span class="icon">↓</span> Exportar CSV</button>
+      <button class="btn ghost" onclick="resetToDefaults()"><span class="icon">↻</span> Restaurar Warren</button>
+      <button class="btn ghost danger" onclick="clearAll()"><span class="icon">×</span> Limpiar todo</button>
+    </div>
+    <div class="footer-meta">TYSA LLC · Datos guardados localmente</div>
+  </div>
+
+</div>
+
+<!-- Hidden file input -->
+<input type="file" id="file-input" accept=".xlsx,.xls,.csv">
+
+<!-- Paste TOTAL row modal -->
+<div class="modal-bg" id="paste-total-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Pegar fila TOTAL del Google Sheet</h3>
+      <button class="icon-btn" onclick="closePasteTotal()">×</button>
+    </div>
+    <div class="modal-body">
+      <p class="helper" style="background:var(--accent-soft);padding:10px 12px;border-radius:6px;border-left:3px solid var(--accent);margin-bottom:12px">
+        ⚠️ <strong>Importante</strong>: en Google Sheets, primero haz clic en la pestaña de la semana que quieres importar (Semana 20, Semana 21, etc.) <strong>antes</strong> de copiar la fila 18.
+      </p>
+      <p class="helper">
+        Pasos: (1) Abre la pestaña correcta de la semana → (2) Haz clic en el número de fila <strong>18</strong> para seleccionarla → (3) <code>Ctrl+C</code> → (4) pega abajo.
+      </p>
+      <p class="helper" style="margin-top:10px">También funciona si pegas solo los valores separados por tab o coma, en este orden:</p>
+      <p class="helper" style="font-family:var(--mono);font-size:11px;background:var(--surface-2);padding:6px 10px;border-radius:4px;margin:6px 0">
+        Airbnb · Camioneta · Bucket · Trailer · Foreman · Combustible · Seguros · Director · Administración · Imprevistos · Otros
+      </p>
+      <textarea class="paste-area" id="paste-total-area" placeholder="Pega aquí. Ejemplo de fila completa:&#10;TOTAL		177.38	88.76	350.00	39.00	-	21.35	-	-	-	187.83	-"></textarea>
+    </div>
+    <div class="modal-footer">
+      <button class="btn ghost" onclick="closePasteTotal()">Cancelar</button>
+      <button class="btn accent" onclick="applyPasteTotal()">Importar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Paste modal -->
+<div class="modal-bg" id="paste-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Pegar costos desde Excel</h3>
+      <button class="icon-btn" onclick="closePaste()">×</button>
+    </div>
+    <div class="modal-body">
+      <p class="helper">Pega 3 columnas separadas por tab (copiado directamente desde Excel): <strong>descripción · cantidad · costo/día/und</strong></p>
+      <textarea class="paste-area" id="paste-area" placeholder="airbnb&#9;1&#9;190&#10;camioneta&#9;2&#9;80&#10;..."></textarea>
+    </div>
+    <div class="modal-footer">
+      <button class="btn ghost" onclick="closePaste()">Cancelar</button>
+      <button class="btn accent" onclick="applyPaste()">Importar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Libraries -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+
+<script>
+/* ---------------- Default data (Warren PA) ---------------- */
+const DEFAULT_VARS = {
+  cuadrillas: 1,
+  personas: 3,
+  postes: 70,
+  valor: 266,
+  diasCosto: 7,
+  semanas: 4,
+};
+
+const DEFAULT_COSTS = [
+  { name: 'Airbnb',          qty: 1, unit: 190, type: 'flat' },
+  { name: 'Camioneta',       qty: 1, unit: 160, type: 'flat' },
+  { name: 'Bucket',          qty: 1, unit: 50,  type: 'flat' },
+  { name: 'Trailer',         qty: 1, unit: 39,  type: 'flat' },
+  { name: 'Foreman',         qty: 3, unit: 0,   type: 'foreman' },
+  { name: 'Combustible',     qty: 1, unit: 100, type: 'flat' },
+  { name: 'Seguros',         qty: 1, unit: 200, type: 'flat' },
+  { name: 'Director',        qty: 1, unit: 0,   type: 'foreman' },
+  { name: 'Administración',  qty: 1, unit: 100, type: 'flat' },
+  { name: 'Imprevistos',     qty: 1, unit: 50,  type: 'flat' },
+  { name: 'Otros',           qty: 1, unit: 0,   type: 'flat' },
+];
+
+const DEFAULT_GSHEET_URL = 'https://docs.google.com/spreadsheets/d/1SMNZyuBok2dJuUHs6gkYPN_6rWRUVMKdMUpqZ9Dy1Vs/edit';
+
+/* Foreman per-pole rate scales with postes/week (from Hoja10):
+   - At 15 postes/sem: $20/poste
+   - +$0.20/poste for each additional pole (linear)
+   - At 70 postes/sem: $31/poste → $31 × 70 = $2,170/sem por foreman */
+function foremanPerPoleRate(postes) {
+  const p = +postes || 0;
+  if (p <= 0) return 0;
+  if (p < 15) return 20; // floor at minimum scale
+  return 20 + (p - 15) * 0.2;
+}
+
+function foremanWeeklyPerUnit(postes) {
+  return foremanPerPoleRate(postes) * (+postes || 0);
+}
+
+function getEffectiveUnit(cost, vars) {
+  if (cost.type === 'foreman') {
+    const diasCosto = +vars.diasCosto || 7;
+    const weekly = foremanWeeklyPerUnit(vars.postes);
+    return diasCosto > 0 ? weekly / diasCosto : 0;
+  }
+  return +cost.unit || 0;
+}
+
+/* ---------------- State ---------------- */
+let state = {
+  vars: { ...DEFAULT_VARS },
+  costs: DEFAULT_COSTS.map(c => ({ ...c })),
+  gsheetUrl: DEFAULT_GSHEET_URL,
+  lastSync: null,
+  weeklyUnits: {},  // {20: {Airbnb: 177.38, ...}, 21: {...}, ...}
+  currentWeek: 20,  // which week is being viewed/edited
+};
+
+const STORAGE_KEY = 'tysa-warren-dashboard-v1';
+
+/* ---------------- Persistence (in-memory + try storage) ---------------- */
+async function saveState() {
+  try {
+    if (window.storage && typeof window.storage.set === 'function') {
+      await window.storage.set(STORAGE_KEY, JSON.stringify(state));
+    } else {
+      // fallback: localStorage if available (when run as plain HTML)
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {}
+    }
+  } catch (e) { /* silent */ }
+}
+
+async function loadState() {
+  try {
+    if (window.storage && typeof window.storage.get === 'function') {
+      try {
+        const r = await window.storage.get(STORAGE_KEY);
+        if (r && r.value) {
+          const parsed = JSON.parse(r.value);
+          if (parsed.vars && parsed.costs) state = parsed;
+        }
+      } catch(e) { /* key not found is fine */ }
+    } else {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed.vars && parsed.costs) state = parsed;
+        }
+      } catch(e) {}
+    }
+  } catch(e) {}
+  // Migration: ensure every cost has a `type` field
+  state.costs.forEach(c => {
+    if (!c.type) {
+      c.type = /foreman|director/i.test(c.name) ? 'foreman' : 'flat';
+    }
+  });
+  // Reconcile state.costs with DEFAULT_COSTS: ensure all default items exist in their canonical order,
+  // preserving user-modified qty/unit values. Custom items added by user are kept at end.
+  reconcileCostsWithDefaults();
+}
+
+function reconcileCostsWithDefaults() {
+  const normalize = (s) => String(s).toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]/g, '');
+
+  const savedMap = new Map();
+  for (const c of state.costs) savedMap.set(normalize(c.name), c);
+
+  const reordered = [];
+  const usedKeys = new Set();
+  for (const def of DEFAULT_COSTS) {
+    const key = normalize(def.name);
+    if (savedMap.has(key)) {
+      const saved = savedMap.get(key);
+      // Keep user's qty/unit values; force canonical name and type from defaults
+      reordered.push({
+        name: def.name,
+        type: def.type,
+        qty: saved.qty,
+        unit: saved.unit,
+      });
+      usedKeys.add(key);
+    } else {
+      reordered.push({ ...def });
+    }
+  }
+  // Append any custom items the user added that aren't in defaults
+  for (const c of state.costs) {
+    const key = normalize(c.name);
+    if (!usedKeys.has(key)) reordered.push(c);
+  }
+
+  state.costs = reordered;
+}
+
+/* ---------------- Formatters ---------------- */
+const fmtMoney = (n) => {
+  if (!isFinite(n)) return '—';
+  const sign = n < 0 ? '-' : '';
+  const v = Math.abs(n);
+  return sign + '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+};
+const fmtMoneyDec = (n) => {
+  if (!isFinite(n)) return '—';
+  const sign = n < 0 ? '-' : '';
+  const v = Math.abs(n);
+  return sign + '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+};
+const fmtNum = (n, dec=0) => {
+  if (!isFinite(n)) return '—';
+  return n.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+};
+const fmtPct = (n) => {
+  if (!isFinite(n)) return '—';
+  return (n * 100).toFixed(1) + '%';
+};
+
+/* ---------------- Calculations ---------------- */
+function calc() {
+  const v = state.vars;
+  const diasCosto = +v.diasCosto || 7;
+  const semanas = +v.semanas || 4;
+  const postes = +v.postes || 0;
+  const valor = +v.valor || 0;
+
+  // Cost per day = sum(qty * effective_unit). Foreman uses dynamic formula.
+  const costDay = state.costs.reduce((s, c) => {
+    const u = getEffectiveUnit(c, state.vars);
+    return s + (+c.qty || 0) * u;
+  }, 0);
+  const costWeek = costDay * diasCosto;
+  const costMonth = costWeek * semanas;
+
+  // Production
+  const prodWeek = postes;
+  const prodMonth = prodWeek * semanas;
+  const prodDay = diasCosto > 0 ? prodWeek / diasCosto : 0;
+
+  // Revenue
+  const revDay = prodDay * valor;
+  const revWeek = prodWeek * valor;
+  const revMonth = prodMonth * valor;
+
+  // Profit
+  const profDay = revDay - costDay;
+  const profWeek = revWeek - costWeek;
+  const profMonth = revMonth - costMonth;
+
+  // Margin
+  const margDay = revDay > 0 ? profDay / revDay : 0;
+  const margWeek = revWeek > 0 ? profWeek / revWeek : 0;
+  const margMonth = revMonth > 0 ? profMonth / revMonth : 0;
+
+  return {
+    costDay, costWeek, costMonth,
+    prodDay, prodWeek, prodMonth,
+    revDay, revWeek, revMonth,
+    profDay, profWeek, profMonth,
+    margDay, margWeek, margMonth,
+  };
+}
+
+/* ---------------- Render: cost rows ---------------- */
+function renderCosts() {
+  // Safety: ensure all DEFAULT_COSTS items exist before render (in case user deleted some)
+  const normalizeName = (s) => String(s).toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z]/g, '');
+  const presentNames = new Set(state.costs.map(c => normalizeName(c.name)));
+  for (const def of DEFAULT_COSTS) {
+    if (!presentNames.has(normalizeName(def.name))) {
+      // Insert at default position
+      const defIdx = DEFAULT_COSTS.indexOf(def);
+      state.costs.splice(defIdx, 0, { ...def });
+    }
+  }
+
+  const tbody = document.getElementById('cost-body');
+  tbody.innerHTML = '';
+  state.costs.forEach((c, idx) => {
+    const qty = +c.qty || 0;
+    const isForeman = c.type === 'foreman';
+    const effUnit = getEffectiveUnit(c, state.vars);
+    const day = qty * effUnit;
+    const diasCosto = +state.vars.diasCosto || 7;
+    const semanas = +state.vars.semanas || 4;
+    const week = day * diasCosto;
+    const month = week * semanas;
+
+    const unitDisplay = isForeman ? effUnit.toFixed(2) : (+c.unit || 0).toFixed(2);
+    const unitReadonly = isForeman ? 'readonly' : '';
+    const unitClass = isForeman ? 'cell num readonly' : 'cell num';
+    const unitTitle = isForeman
+      ? `Escala foreman: ($20 + (${state.vars.postes}−15) × $0.20) × ${state.vars.postes} / ${diasCosto} = $${effUnit.toFixed(2)} por unidad/día`
+      : '';
+
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td class="row-num">${idx + 1}</td>
+      <td><input class="cell" type="text" value="${escapeHtml(c.name)}" data-idx="${idx}" data-field="name"></td>
+      <td>
+        <select class="cell-select" data-idx="${idx}" data-field="type">
+          <option value="flat" ${!isForeman ? 'selected' : ''}>Fijo</option>
+          <option value="foreman" ${isForeman ? 'selected' : ''}>Escala foreman</option>
+        </select>
+      </td>
+      <td><input class="cell num" type="number" min="0" step="0.01" value="${qty}" data-idx="${idx}" data-field="qty"></td>
+      <td>
+        <input class="${unitClass}" type="number" min="0" step="0.01" value="${unitDisplay}" data-idx="${idx}" data-field="unit" ${unitReadonly} title="${unitTitle}">
+        ${isForeman ? '<span class="auto-badge">auto</span>' : ''}
+      </td>
+      <td class="computed">${fmtMoney(day)}</td>
+      <td class="computed">${fmtMoney(week)}</td>
+      <td class="computed">${fmtMoney(month)}</td>
+      <td class="actions"><button class="icon-btn" title="Eliminar" onclick="deleteCost(${idx})">×</button></td>
+    `;
+    tbody.appendChild(tr);
+  });
+
+  // bind cell inputs
+  tbody.querySelectorAll('input.cell').forEach(input => {
+    input.addEventListener('input', onCellChange);
+    input.addEventListener('blur', () => { saveState(); });
+  });
+  tbody.querySelectorAll('select.cell-select').forEach(sel => {
+    sel.addEventListener('change', onTypeChange);
+  });
+}
+
+function onTypeChange(e) {
+  const idx = +e.target.dataset.idx;
+  const newType = e.target.value;
+  state.costs[idx].type = newType;
+  // If switching to foreman, the stored unit becomes irrelevant
+  // If switching from foreman to flat, suggest current effective rate as starting unit
+  if (newType === 'flat' && (!state.costs[idx].unit || state.costs[idx].unit === 0)) {
+    const effUnit = foremanWeeklyPerUnit(state.vars.postes) / (+state.vars.diasCosto || 7);
+    state.costs[idx].unit = Math.round(effUnit * 100) / 100;
+  }
+  renderCosts();
+  recomputeAll();
+  saveState();
+}
+
+function onCellChange(e) {
+  const idx = +e.target.dataset.idx;
+  const field = e.target.dataset.field;
+  if (field === 'name') {
+    state.costs[idx].name = e.target.value;
+  } else {
+    state.costs[idx][field] = parseFloat(e.target.value) || 0;
+  }
+  recomputeAll();
+}
+
+function addCostRow() {
+  state.costs.push({ name: 'Nuevo costo', qty: 1, unit: 0, type: 'flat' });
+  renderCosts();
+  recomputeAll();
+  saveState();
+  // focus the new name field
+  setTimeout(() => {
+    const inputs = document.querySelectorAll('#cost-body input.cell[data-field="name"]');
+    if (inputs.length) {
+      const last = inputs[inputs.length - 1];
+      last.focus();
+      last.select();
+    }
+  }, 50);
+}
+
+function deleteCost(idx) {
+  state.costs.splice(idx, 1);
+  renderCosts();
+  recomputeAll();
+  saveState();
+}
+
+/* ---------------- Render: variables ---------------- */
+function renderVars() {
+  document.getElementById('v-cuadrillas').value = state.vars.cuadrillas;
+  document.getElementById('v-personas').value = state.vars.personas;
+  document.getElementById('v-postes').value = state.vars.postes;
+  document.getElementById('v-valor').value = state.vars.valor;
+  document.getElementById('v-dias-costo').value = state.vars.diasCosto;
+  document.getElementById('v-semanas').value = state.vars.semanas;
+}
+
+function bindVarInputs() {
+  const map = {
+    'v-cuadrillas': 'cuadrillas',
+    'v-personas': 'personas',
+    'v-postes': 'postes',
+    'v-valor': 'valor',
+    'v-dias-costo': 'diasCosto',
+    'v-semanas': 'semanas',
+  };
+  Object.entries(map).forEach(([id, key]) => {
+    const el = document.getElementById(id);
+    el.addEventListener('input', () => {
+      state.vars[key] = parseFloat(el.value) || 0;
+      recomputeAll();
+    });
+    el.addEventListener('blur', () => { saveState(); });
+  });
+}
+
+/* ---------------- Render: metrics + summary ---------------- */
+function renderMetrics(c) {
+  // Revenue cards
+  document.getElementById('rev-day').textContent = fmtMoney(c.revDay);
+  document.getElementById('rev-week').textContent = fmtMoney(c.revWeek);
+  document.getElementById('rev-month').textContent = fmtMoney(c.revMonth);
+  document.getElementById('rev-day-detail').textContent = fmtNum(c.prodDay, 1) + ' postes · $' + fmtNum(state.vars.valor || 0) + '/u';
+  document.getElementById('rev-week-detail').textContent = fmtNum(c.prodWeek, 0) + ' postes · $' + fmtNum(state.vars.valor || 0) + '/u';
+  document.getElementById('rev-month-detail').textContent = fmtNum(c.prodMonth, 0) + ' postes · $' + fmtNum(state.vars.valor || 0) + '/u';
+
+  // Profit cards
+  const setMetric = (id, val, marginId, margin) => {
+    const el = document.getElementById(id);
+    el.textContent = fmtMoney(val);
+    const card = el.closest('.metric');
+    card.classList.toggle('loss', val < 0);
+    document.getElementById(marginId).textContent = 'Margen ' + fmtPct(margin);
+  };
+  setMetric('profit-day', c.profDay, 'margin-day', c.margDay);
+  setMetric('profit-week', c.profWeek, 'margin-week', c.margWeek);
+  setMetric('profit-month', c.profMonth, 'margin-month', c.margMonth);
+}
+
+function renderSummary(c) {
+  const tb = document.getElementById('summary-body');
+  const margClass = (m) => m >= 0 ? '' : 'loss';
+  tb.innerHTML = `
+    <tr>
+      <td>Costo total</td>
+      <td>${fmtMoney(c.costDay)}</td>
+      <td>${fmtMoney(c.costWeek)}</td>
+      <td>${fmtMoney(c.costMonth)}</td>
+    </tr>
+    <tr>
+      <td>Producción (postes)</td>
+      <td>${fmtNum(c.prodDay, 2)}</td>
+      <td>${fmtNum(c.prodWeek, 0)}</td>
+      <td>${fmtNum(c.prodMonth, 0)}</td>
+    </tr>
+    <tr>
+      <td>Ingreso bruto</td>
+      <td>${fmtMoney(c.revDay)}</td>
+      <td>${fmtMoney(c.revWeek)}</td>
+      <td>${fmtMoney(c.revMonth)}</td>
+    </tr>
+    <tr class="highlight ${margClass(c.profMonth)}">
+      <td>Utilidad</td>
+      <td>${fmtMoney(c.profDay)}</td>
+      <td>${fmtMoney(c.profWeek)}</td>
+      <td>${fmtMoney(c.profMonth)}</td>
+    </tr>
+    <tr>
+      <td>Margen</td>
+      <td>${fmtPct(c.margDay)}</td>
+      <td>${fmtPct(c.margWeek)}</td>
+      <td>${fmtPct(c.margMonth)}</td>
+    </tr>
+  `;
+
+  // footer totals
+  document.getElementById('total-day').textContent = fmtMoney(c.costDay);
+  document.getElementById('total-week').textContent = fmtMoney(c.costWeek);
+  document.getElementById('total-month').textContent = fmtMoney(c.costMonth);
+}
+
+/* ---------------- Chart ---------------- */
+let chart = null;
+
+function renderChart() {
+  const ctx = document.getElementById('cost-chart');
+  if (!ctx) return;
+
+  const diasCosto = +state.vars.diasCosto || 7;
+  const semanas = +state.vars.semanas || 4;
+  const data = state.costs
+    .map(c => ({
+      label: c.name,
+      value: (+c.qty || 0) * getEffectiveUnit(c, state.vars) * diasCosto * semanas
+    }))
+    .filter(d => d.value > 0)
+    .sort((a, b) => b.value - a.value);
+
+  const labels = data.map(d => d.label);
+  const values = data.map(d => d.value);
+  const total = values.reduce((s, v) => s + v, 0);
+
+  document.getElementById('chart-hint').textContent = total > 0
+    ? 'Total: ' + fmtMoney(total)
+    : 'Sin costos';
+
+  // Color palette using TYSA brand colors + complementary greens
+  const palette = [
+    '#19B269', '#123329', '#B2E67B', '#0F8A50', '#1F7A4D',
+    '#2E5A3D', '#5C9E50', '#88C076', '#3E7C5C', '#A5C485',
+    '#4A6B40', '#6B8E5E',
+  ];
+  const colors = data.map((_, i) => palette[i % palette.length]);
+
+  if (chart) {
+    chart.data.labels = labels;
+    chart.data.datasets[0].data = values;
+    chart.data.datasets[0].backgroundColor = colors;
+    chart.update();
+    return;
+  }
+
+  chart = new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels,
+      datasets: [{
+        data: values,
+        backgroundColor: colors,
+        borderColor: '#FFFFFF',
+        borderWidth: 2,
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      cutout: '62%',
+      plugins: {
+        legend: {
+          position: 'right',
+          labels: {
+            font: { family: "'Archivo', sans-serif", size: 12 },
+            color: '#123329',
+            boxWidth: 10,
+            boxHeight: 10,
+            padding: 8,
+            usePointStyle: false,
+          }
+        },
+        tooltip: {
+          callbacks: {
+            label: (ctx) => {
+              const v = ctx.parsed;
+              const t = ctx.dataset.data.reduce((s, x) => s + x, 0);
+              const pct = t > 0 ? (v / t * 100).toFixed(1) : 0;
+              return ` ${ctx.label}: $${v.toLocaleString('en-US', {maximumFractionDigits:0})} (${pct}%)`;
+            }
+          },
+          bodyFont: { family: "'IBM Plex Mono', monospace" },
+          titleFont: { family: "'Archivo', sans-serif" },
+          backgroundColor: '#123329',
+        }
+      }
+    }
+  });
+}
+
+/* ---------------- Recompute pipeline ---------------- */
+let recomputeRaf = null;
+function recomputeAll() {
+  if (recomputeRaf) cancelAnimationFrame(recomputeRaf);
+  recomputeRaf = requestAnimationFrame(() => {
+    const c = calc();
+    renderMetrics(c);
+    renderSummary(c);
+    renderChart();
+    // update only the computed cells to avoid losing focus on inputs
+    updateCostComputedCells();
+  });
+}
+
+function updateCostComputedCells() {
+  const rows = document.querySelectorAll('#cost-body tr');
+  const diasCosto = +state.vars.diasCosto || 7;
+  const semanas = +state.vars.semanas || 4;
+  rows.forEach((row, idx) => {
+    const c = state.costs[idx];
+    if (!c) return;
+    const effUnit = getEffectiveUnit(c, state.vars);
+    const day = (+c.qty || 0) * effUnit;
+    const week = day * diasCosto;
+    const month = week * semanas;
+    // For foreman rows, also update the displayed unit cost (it's auto-computed)
+    if (c.type === 'foreman') {
+      const unitInput = row.querySelector('input[data-field="unit"]');
+      if (unitInput && document.activeElement !== unitInput) {
+        unitInput.value = effUnit.toFixed(2);
+        unitInput.title = `Escala foreman: ($20 + (${state.vars.postes}−15) × $0.20) × ${state.vars.postes} / ${diasCosto} = $${effUnit.toFixed(2)} por unidad/día`;
+      }
+    }
+    const tds = row.querySelectorAll('td.computed');
+    if (tds[0]) tds[0].textContent = fmtMoney(day);
+    if (tds[1]) tds[1].textContent = fmtMoney(week);
+    if (tds[2]) tds[2].textContent = fmtMoney(month);
+  });
+}
+
+/* ---------------- Reset / clear ---------------- */
+function resetToDefaults() {
+  if (!confirm('Esto restaurará los valores originales del proyecto Warren. ¿Continuar?')) return;
+  state.vars = { ...DEFAULT_VARS };
+  state.costs = DEFAULT_COSTS.map(c => ({ ...c }));
+  renderVars();
+  renderCosts();
+  recomputeAll();
+  saveState();
+  toast('Valores Warren restaurados', 'success');
+}
+
+function clearAll() {
+  if (!confirm('Esto borrará todos los costos. ¿Estás seguro?')) return;
+  state.costs = [];
+  renderCosts();
+  recomputeAll();
+  saveState();
+  toast('Costos limpiados', 'success');
+}
+
+/* ---------------- Import: Excel file ---------------- */
+function openImport() {
+  document.getElementById('file-input').click();
+}
+
+document.getElementById('file-input').addEventListener('change', async (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  try {
+    const data = await file.arrayBuffer();
+    let rows = [];
+
+    if (file.name.toLowerCase().endsWith('.csv')) {
+      const text = new TextDecoder().decode(data);
+      rows = parseCSVorTSV(text);
+    } else {
+      const wb = XLSX.read(data, { type: 'array' });
+      // Try to find a sheet with cost-like rows
+      let bestRows = [];
+      for (const name of wb.SheetNames) {
+        const sh = wb.Sheets[name];
+        const arr = XLSX.utils.sheet_to_json(sh, { header: 1, defval: '' });
+        const filtered = extractCostRows(arr);
+        if (filtered.length > bestRows.length) bestRows = filtered;
+      }
+      rows = bestRows;
+    }
+
+    if (rows.length === 0) {
+      toast('No se encontraron filas de costos en el archivo', 'error');
+      return;
+    }
+
+    const newCosts = rows.map(r => ({
+      name: String(r[0]).trim(),
+      qty: parseFloat(r[1]) || 0,
+      unit: parseFloat(r[2]) || 0,
+      type: /foreman|director/i.test(String(r[0])) ? 'foreman' : 'flat',
+    })).filter(c => c.name && (c.qty > 0 || c.unit > 0 || c.type === 'foreman'));
+
+    if (newCosts.length === 0) {
+      toast('Las filas no parecen costos válidos', 'error');
+      return;
+    }
+
+    if (!confirm(`Se detectaron ${newCosts.length} costos. ¿Reemplazar los actuales?`)) return;
+    state.costs = newCosts;
+    renderCosts();
+    recomputeAll();
+    saveState();
+    toast(`${newCosts.length} costos importados`, 'success');
+  } catch (err) {
+    console.error(err);
+    toast('Error al leer el archivo: ' + err.message, 'error');
+  } finally {
+    e.target.value = '';
+  }
+});
+
+function extractCostRows(arr) {
+  // Heuristic: find rows where col 0 is text, col 1 is number > 0, col 2 is number > 0
+  // Stop if we hit a row that looks like a total or empty separator
+  const out = [];
+  for (const row of arr) {
+    if (!row || row.length < 3) continue;
+    const name = String(row[0] || '').trim();
+    const qty = parseFloat(row[1]);
+    const unit = parseFloat(row[2]);
+    if (!name) continue;
+    // skip rows where name is a number (probably data not item)
+    if (!isNaN(parseFloat(name)) && isFinite(name)) continue;
+    // skip header-y rows
+    const lower = name.toLowerCase();
+    if (lower === 'costos' || lower.includes('total') || lower.includes('produccion') || lower.includes('costos diarios') || lower.includes('descripcion')) continue;
+    if (isFinite(qty) && isFinite(unit) && qty > 0 && unit > 0) {
+      out.push([name, qty, unit]);
+    }
+  }
+  return out;
+}
+
+function parseCSVorTSV(text) {
+  const rows = [];
+  text.split(/\r?\n/).forEach(line => {
+    if (!line.trim()) return;
+    let parts;
+    if (line.includes('\t')) parts = line.split('\t');
+    else parts = line.split(',');
+    rows.push(parts.map(p => p.trim()));
+  });
+  return extractCostRows(rows);
+}
+
+/* ---------------- Paste modal ---------------- */
+function openPaste() {
+  document.getElementById('paste-area').value = '';
+  document.getElementById('paste-modal').classList.add('show');
+  setTimeout(() => document.getElementById('paste-area').focus(), 100);
+}
+
+function closePaste() {
+  document.getElementById('paste-modal').classList.remove('show');
+}
+
+function applyPaste() {
+  const text = document.getElementById('paste-area').value;
+  if (!text.trim()) {
+    closePaste();
+    return;
+  }
+  const rows = parseCSVorTSV(text);
+  if (rows.length === 0) {
+    toast('No se detectaron costos válidos', 'error');
+    return;
+  }
+  const newCosts = rows.map(r => ({
+    name: String(r[0]).trim(),
+    qty: parseFloat(r[1]) || 0,
+    unit: parseFloat(r[2]) || 0,
+    type: /foreman|director/i.test(String(r[0])) ? 'foreman' : 'flat',
+  })).filter(c => c.name);
+
+  if (!confirm(`¿Reemplazar los ${state.costs.length} costos con ${newCosts.length} nuevos?`)) {
+    return;
+  }
+  state.costs = newCosts;
+  renderCosts();
+  recomputeAll();
+  saveState();
+  closePaste();
+  toast(`${newCosts.length} costos importados`, 'success');
+}
+
+/* ---------------- Export ---------------- */
+function exportToCSV() {
+  const c = calc();
+  const lines = [];
+  lines.push('TYSA - Análisis de Costos Warren PA');
+  lines.push('');
+  lines.push('VARIABLES');
+  lines.push(`Cuadrillas,${state.vars.cuadrillas}`);
+  lines.push(`Personas/cuadrilla,${state.vars.personas}`);
+  lines.push(`Postes/semana,${state.vars.postes}`);
+  lines.push(`Valor por poste,${state.vars.valor}`);
+  lines.push(`Días costo/semana,${state.vars.diasCosto}`);
+  lines.push(`Semanas/mes,${state.vars.semanas}`);
+  lines.push('');
+  lines.push('COSTOS');
+  lines.push('Descripción,Tipo,Cantidad,Costo/día/und,Total/día,Total/semana,Total/mes');
+  state.costs.forEach(cc => {
+    const u = getEffectiveUnit(cc, state.vars);
+    const day = (+cc.qty || 0) * u;
+    const week = day * (+state.vars.diasCosto || 7);
+    const month = week * (+state.vars.semanas || 4);
+    lines.push(`"${cc.name}",${cc.type || 'flat'},${cc.qty},${u.toFixed(2)},${day.toFixed(2)},${week.toFixed(2)},${month.toFixed(2)}`);
+  });
+  lines.push(`,,,Total,${c.costDay.toFixed(2)},${c.costWeek.toFixed(2)},${c.costMonth.toFixed(2)}`);
+  lines.push('');
+  lines.push('RESUMEN');
+  lines.push('Concepto,Día,Semana,Mes');
+  lines.push(`Costo total,${c.costDay.toFixed(2)},${c.costWeek.toFixed(2)},${c.costMonth.toFixed(2)}`);
+  lines.push(`Producción,${c.prodDay.toFixed(2)},${c.prodWeek},${c.prodMonth}`);
+  lines.push(`Ingreso,${c.revDay.toFixed(2)},${c.revWeek.toFixed(2)},${c.revMonth.toFixed(2)}`);
+  lines.push(`Utilidad,${c.profDay.toFixed(2)},${c.profWeek.toFixed(2)},${c.profMonth.toFixed(2)}`);
+  lines.push(`Margen,${(c.margDay*100).toFixed(1)}%,${(c.margWeek*100).toFixed(1)}%,${(c.margMonth*100).toFixed(1)}%`);
+
+  const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8' });
+  triggerDownload(blob, `warren_costos_${ymd()}.csv`);
+  toast('CSV exportado', 'success');
+}
+
+function exportToPDF() {
+  if (typeof window.jspdf === 'undefined') {
+    toast('Librería de PDF no cargada', 'error');
+    return;
+  }
+  const { jsPDF } = window.jspdf;
+  const c = calc();
+  const doc = new jsPDF({ unit: 'pt', format: 'letter' }); // 612 x 792
+  const W = doc.internal.pageSize.getWidth();
+  const H = doc.internal.pageSize.getHeight();
+  const M = 40; // margin
+
+  // TYSA brand colors
+  const PHTHALO = [18, 51, 41];
+  const GREEN = [25, 178, 105];
+  const YELLOW_GREEN = [178, 230, 123];
+  const TEXT = [18, 51, 41];
+  const TEXT_2 = [74, 92, 82];
+  const BORDER = [212, 229, 197];
+  const SURFACE_2 = [240, 247, 232];
+  const POSITIVE_SOFT = [223, 244, 224];
+  const NEGATIVE = [161, 37, 37];
+
+  // ---------- HEADER (TYSA dark banner) ----------
+  doc.setFillColor(...PHTHALO);
+  doc.rect(0, 0, W, 80, 'F');
+
+  // TYSA pinwheel logo (recreated as paths) — radius ~16pt
+  drawTysaLogo(doc, M + 18, 40, 16, YELLOW_GREEN);
+
+  // Wordmark
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(22);
+  doc.setTextColor(255, 255, 255);
+  doc.text('TYSA', M + 50, 42);
+
+  // Tagline
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(6.5);
+  doc.setTextColor(...YELLOW_GREEN);
+  doc.setCharSpace(1.2);
+  doc.text('TECNOLOGIA Y SERVICIOS ASOCIADOS', M + 50, 54);
+  doc.setCharSpace(0);
+
+  // Header right side: client info
+  doc.setFontSize(8);
+  doc.setTextColor(178, 230, 123, 0.7 * 255);
+  doc.setTextColor(...YELLOW_GREEN);
+  doc.text('CLIENTE', W - M - 90, 32);
+  doc.text('VENDOR #', W - M - 90, 48);
+  doc.setFont('helvetica', 'bold');
+  doc.setTextColor(255, 255, 255);
+  doc.setFontSize(9);
+  doc.text('Verizon / Lamberts', W - M - 50, 32);
+  doc.text('A80313', W - M - 50, 48);
+
+  // ---------- REPORT TITLE BAR ----------
+  let y = 110;
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(16);
+  doc.setTextColor(...TEXT);
+  doc.text('Reporte semanal de costos & utilidades', M, y);
+
+  y += 16;
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(10);
+  doc.setTextColor(...TEXT_2);
+  doc.text('Warren PA — Doublewood · Pole transfer & remove', M, y);
+
+  // Date right-aligned
+  const today = new Date();
+  const dateStr = today.toLocaleDateString('es-CO', { day: '2-digit', month: 'long', year: 'numeric' });
+  doc.setFontSize(9);
+  doc.text(`Generado: ${dateStr}`, W - M, y, { align: 'right' });
+
+  // Divider
+  y += 14;
+  doc.setDrawColor(...BORDER);
+  doc.setLineWidth(0.5);
+  doc.line(M, y, W - M, y);
+
+  // ---------- METRICS ROW (revenue + profit) ----------
+  y += 18;
+  const cardW = (W - M * 2 - 16) / 3;
+  const cardH = 50;
+
+  function metricCard(x, y, w, h, label, value, sub, accentColor, valueColor) {
+    doc.setFillColor(255, 255, 255);
+    doc.setDrawColor(...BORDER);
+    doc.roundedRect(x, y, w, h, 4, 4, 'FD');
+    // accent bar
+    doc.setFillColor(...accentColor);
+    doc.rect(x, y, 3, h, 'F');
+    // label
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(7);
+    doc.setTextColor(...TEXT_2);
+    doc.setCharSpace(0.6);
+    doc.text(label.toUpperCase(), x + 12, y + 13);
+    doc.setCharSpace(0);
+    // value
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(15);
+    doc.setTextColor(...valueColor);
+    doc.text(value, x + 12, y + 31);
+    // sub
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(7.5);
+    doc.setTextColor(...TEXT_2);
+    doc.text(sub, x + 12, y + 43);
+  }
+
+  // Revenue row
+  metricCard(M, y, cardW, cardH, 'Ingreso / día', fmtMoney(c.revDay), `${fmtNum(c.prodDay,1)} postes · $${state.vars.valor}/u`, PHTHALO, PHTHALO);
+  metricCard(M + cardW + 8, y, cardW, cardH, 'Ingreso / semana', fmtMoney(c.revWeek), `${fmtNum(c.prodWeek,0)} postes · $${state.vars.valor}/u`, PHTHALO, PHTHALO);
+  metricCard(M + (cardW + 8) * 2, y, cardW, cardH, 'Ingreso / mes', fmtMoney(c.revMonth), `${fmtNum(c.prodMonth,0)} postes · $${state.vars.valor}/u`, PHTHALO, PHTHALO);
+
+  // Profit row
+  y += cardH + 8;
+  const profitColor = c.profMonth >= 0 ? GREEN : NEGATIVE;
+  metricCard(M, y, cardW, cardH, 'Utilidad / día', fmtMoney(c.profDay), `Margen ${fmtPct(c.margDay)}`, GREEN, profitColor);
+  metricCard(M + cardW + 8, y, cardW, cardH, 'Utilidad / semana', fmtMoney(c.profWeek), `Margen ${fmtPct(c.margWeek)}`, GREEN, profitColor);
+  metricCard(M + (cardW + 8) * 2, y, cardW, cardH, 'Utilidad / mes', fmtMoney(c.profMonth), `Margen ${fmtPct(c.margMonth)}`, GREEN, profitColor);
+
+  // ---------- VARIABLES ----------
+  y += cardH + 22;
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(9);
+  doc.setTextColor(...TEXT);
+  doc.setCharSpace(0.8);
+  doc.text('VARIABLES DEL PROYECTO', M, y);
+  doc.setCharSpace(0);
+  y += 4;
+  doc.setDrawColor(...BORDER);
+  doc.line(M, y, W - M, y);
+  y += 10;
+
+  const vars = [
+    ['Cuadrillas', state.vars.cuadrillas, 'und'],
+    ['Personas / cuadrilla', state.vars.personas, 'und'],
+    ['Postes / semana', state.vars.postes, 'und'],
+    ['Valor por poste', '$' + state.vars.valor, ''],
+    ['Días costo / semana', state.vars.diasCosto, 'días'],
+    ['Semanas / mes', state.vars.semanas, 'sem'],
+  ];
+  const colW = (W - M * 2) / 6;
+  vars.forEach((v, i) => {
+    const x = M + colW * i;
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(7);
+    doc.setTextColor(...TEXT_2);
+    doc.text(v[0].toUpperCase(), x, y);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(11);
+    doc.setTextColor(...TEXT);
+    doc.text(String(v[1]) + (v[2] ? ' ' + v[2] : ''), x, y + 14);
+  });
+
+  // ---------- COSTS TABLE ----------
+  y += 32;
+  const costRows = state.costs.map((cc, i) => {
+    const u = getEffectiveUnit(cc, state.vars);
+    const day = (+cc.qty || 0) * u;
+    const week = day * (+state.vars.diasCosto || 7);
+    const month = week * (+state.vars.semanas || 4);
+    const typeLabel = cc.type === 'foreman' ? 'Escala' : 'Fijo';
+    return [
+      String(i + 1),
+      cc.name,
+      typeLabel,
+      fmtNum(cc.qty, 0),
+      '$' + fmtNum(u, 2),
+      fmtMoney(day),
+      fmtMoney(week),
+      fmtMoney(month),
+    ];
+  });
+
+  doc.autoTable({
+    startY: y,
+    head: [['#', 'Descripción', 'Tipo', 'Cant.', 'Costo/día/und', 'Total/día', 'Total/semana', 'Total/mes']],
+    body: costRows,
+    foot: [['', 'TOTAL COSTOS', '', '', '', fmtMoney(c.costDay), fmtMoney(c.costWeek), fmtMoney(c.costMonth)]],
+    theme: 'plain',
+    margin: { left: M, right: M },
+    styles: {
+      font: 'helvetica',
+      fontSize: 8.5,
+      cellPadding: { top: 4, right: 6, bottom: 4, left: 6 },
+      textColor: TEXT,
+      lineColor: BORDER,
+      lineWidth: 0.4,
+    },
+    headStyles: {
+      fillColor: SURFACE_2,
+      textColor: TEXT_2,
+      fontStyle: 'bold',
+      fontSize: 7.5,
+      halign: 'left',
+      cellPadding: { top: 5, right: 6, bottom: 5, left: 6 },
+    },
+    footStyles: {
+      fillColor: SURFACE_2,
+      textColor: TEXT,
+      fontStyle: 'bold',
+      fontSize: 9,
+      cellPadding: { top: 6, right: 6, bottom: 6, left: 6 },
+      lineWidth: { top: 1.2 },
+      lineColor: PHTHALO,
+    },
+    columnStyles: {
+      0: { halign: 'center', cellWidth: 22, textColor: [122, 138, 130] },
+      1: { cellWidth: 'auto' },
+      2: { cellWidth: 50 },
+      3: { halign: 'right', cellWidth: 38 },
+      4: { halign: 'right', cellWidth: 70 },
+      5: { halign: 'right', cellWidth: 60 },
+      6: { halign: 'right', cellWidth: 70 },
+      7: { halign: 'right', cellWidth: 70 },
+    },
+    didDrawPage: (data) => {
+      // Footer with page number
+      const pageH = doc.internal.pageSize.getHeight();
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(7.5);
+      doc.setTextColor(...TEXT_2);
+      doc.text('TYSA LLC · Tecnología y Servicios Asociados', M, pageH - 20);
+      doc.text('Página ' + doc.internal.getNumberOfPages(), W - M, pageH - 20, { align: 'right' });
+    }
+  });
+
+  let endY = doc.lastAutoTable.finalY;
+
+  // ---------- FINANCIAL SUMMARY ----------
+  // Try to fit on same page; only break if truly no space (~140pt needed)
+  if (endY > H - 160) {
+    doc.addPage();
+    endY = 60;
+  } else {
+    endY += 16;
+  }
+
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(9);
+  doc.setTextColor(...TEXT);
+  doc.setCharSpace(0.8);
+  doc.text('RESUMEN FINANCIERO', M, endY);
+  doc.setCharSpace(0);
+  endY += 8;
+
+  doc.autoTable({
+    startY: endY,
+    head: [['Concepto', 'Día', 'Semana', 'Mes']],
+    body: [
+      ['Costo total', fmtMoney(c.costDay), fmtMoney(c.costWeek), fmtMoney(c.costMonth)],
+      ['Producción (postes)', fmtNum(c.prodDay, 2), fmtNum(c.prodWeek, 0), fmtNum(c.prodMonth, 0)],
+      ['Ingreso bruto', fmtMoney(c.revDay), fmtMoney(c.revWeek), fmtMoney(c.revMonth)],
+      ['Utilidad', fmtMoney(c.profDay), fmtMoney(c.profWeek), fmtMoney(c.profMonth)],
+      ['Margen', fmtPct(c.margDay), fmtPct(c.margWeek), fmtPct(c.margMonth)],
+    ],
+    theme: 'plain',
+    margin: { left: M, right: M },
+    styles: {
+      font: 'helvetica',
+      fontSize: 9.5,
+      cellPadding: { top: 5, right: 10, bottom: 5, left: 10 },
+      textColor: TEXT,
+      lineColor: BORDER,
+      lineWidth: 0.4,
+    },
+    headStyles: {
+      fillColor: SURFACE_2,
+      textColor: TEXT_2,
+      fontStyle: 'bold',
+      fontSize: 8,
+    },
+    columnStyles: {
+      0: { fontStyle: 'normal', textColor: TEXT_2 },
+      1: { halign: 'right' },
+      2: { halign: 'right' },
+      3: { halign: 'right' },
+    },
+    didParseCell: (data) => {
+      // Highlight Utilidad row in green
+      if (data.section === 'body' && data.row.index === 3) {
+        data.cell.styles.fillColor = POSITIVE_SOFT;
+        data.cell.styles.textColor = c.profMonth >= 0 ? GREEN : NEGATIVE;
+        data.cell.styles.fontStyle = 'bold';
+      }
+    }
+  });
+
+  // Save
+  const wknum = getWeekNumber(today);
+  const filename = `TYSA_Warren_W${wknum}_${ymd()}.pdf`;
+  doc.save(filename);
+  toast('PDF exportado', 'success');
+}
+
+function getWeekNumber(d) {
+  d = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7));
+  const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+  return Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+}
+
+/* Draw TYSA pinwheel logo on PDF */
+function drawTysaLogo(doc, cx, cy, scale, color) {
+  // The blade path was generated with spirals; here we approximate with simpler curves
+  // for performance. We trace the same 7-blade radial pattern.
+  doc.setFillColor(...color);
+  for (let i = 0; i < 7; i++) {
+    const angle = (i * 360 / 7) * Math.PI / 180;
+    drawBlade(doc, cx, cy, scale, angle);
+  }
+}
+
+function drawBlade(doc, cx, cy, s, rotRad) {
+  // s is the desired outer radius in PDF points
+  const points = [];
+  const rInner = 0.06 * s;   // ~2/36 of full radius
+  const rOuter = s;
+  const tStart = -5 * Math.PI / 180;
+  const tEnd = 60 * Math.PI / 180;
+  const tInnerEnd = (60 - 32) * Math.PI / 180;
+  const n = 14;
+
+  // Outer spiral
+  for (let i = 0; i <= n; i++) {
+    const t = i / n;
+    const r = rInner + (rOuter - rInner) * t;
+    const theta = tStart + (tEnd - tStart) * t;
+    const x = r * Math.sin(theta);
+    const y = -r * Math.cos(theta);
+    points.push([x, y]);
+  }
+  // Inner spiral (return)
+  for (let i = 0; i <= n; i++) {
+    const t = 1 - i / n;
+    const r = rInner + (rOuter - rInner) * t;
+    const theta = tStart + (tInnerEnd - tStart) * t;
+    const x = r * Math.sin(theta);
+    const y = -r * Math.cos(theta);
+    points.push([x, y]);
+  }
+
+  // Apply rotation and translate
+  const cosR = Math.cos(rotRad), sinR = Math.sin(rotRad);
+  const tx = points.map(([x, y]) => [
+    cx + x * cosR - y * sinR,
+    cy + x * sinR + y * cosR
+  ]);
+
+  // Build polygon as relative line segments
+  const lines = [];
+  for (let i = 1; i < tx.length; i++) {
+    lines.push([tx[i][0] - tx[i-1][0], tx[i][1] - tx[i-1][1]]);
+  }
+  doc.lines(lines, tx[0][0], tx[0][1], [1, 1], 'F', true);
+}
+
+function exportToExcel() {
+  if (typeof XLSX === 'undefined') {
+    toast('Librería de Excel no cargada', 'error');
+    return;
+  }
+  const c = calc();
+  const wb = XLSX.utils.book_new();
+
+  // Sheet 1: Costos
+  const costData = [
+    ['TYSA — Análisis de Costos Warren PA'],
+    [],
+    ['VARIABLES'],
+    ['Cuadrillas', state.vars.cuadrillas],
+    ['Personas/cuadrilla', state.vars.personas],
+    ['Postes/semana', state.vars.postes],
+    ['Valor por poste', state.vars.valor],
+    ['Días costo/semana', state.vars.diasCosto],
+    ['Semanas/mes', state.vars.semanas],
+    [],
+    ['COSTOS'],
+    ['Descripción', 'Tipo', 'Cantidad', 'Costo/día/und', 'Total/día', 'Total/semana', 'Total/mes'],
+  ];
+  state.costs.forEach(cc => {
+    const u = getEffectiveUnit(cc, state.vars);
+    const day = (+cc.qty || 0) * u;
+    const week = day * (+state.vars.diasCosto || 7);
+    const month = week * (+state.vars.semanas || 4);
+    costData.push([cc.name, cc.type || 'flat', cc.qty, u, day, week, month]);
+  });
+  costData.push(['', '', '', 'Total', c.costDay, c.costWeek, c.costMonth]);
+  costData.push([]);
+  costData.push(['RESUMEN']);
+  costData.push(['Concepto', 'Día', 'Semana', 'Mes']);
+  costData.push(['Costo total', c.costDay, c.costWeek, c.costMonth]);
+  costData.push(['Producción', c.prodDay, c.prodWeek, c.prodMonth]);
+  costData.push(['Ingreso', c.revDay, c.revWeek, c.revMonth]);
+  costData.push(['Utilidad', c.profDay, c.profWeek, c.profMonth]);
+  costData.push(['Margen %', c.margDay*100, c.margWeek*100, c.margMonth*100]);
+
+  const ws = XLSX.utils.aoa_to_sheet(costData);
+  ws['!cols'] = [{wch: 22},{wch:10},{wch:10},{wch:14},{wch:14},{wch:14},{wch:14}];
+  XLSX.utils.book_append_sheet(wb, ws, 'Warren');
+
+  XLSX.writeFile(wb, `warren_costos_${ymd()}.xlsx`);
+  toast('Excel exportado', 'success');
+}
+
+function ymd() {
+  const d = new Date();
+  return d.getFullYear() + String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0');
+}
+
+function triggerDownload(blob, name) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+/* ---------------- Google Sheets import ---------------- */
+
+function extractSheetId(url) {
+  const m = (url || '').match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+  return m ? m[1] : null;
+}
+
+function parseCSVLine(line) {
+  const cells = [];
+  let cur = '';
+  let inQuotes = false;
+  for (let i = 0; i < line.length; i++) {
+    const c = line[i];
+    if (inQuotes) {
+      if (c === '"') {
+        if (line[i + 1] === '"') { cur += '"'; i++; }
+        else inQuotes = false;
+      } else cur += c;
+    } else {
+      if (c === '"') inQuotes = true;
+      else if (c === ',') { cells.push(cur); cur = ''; }
+      else cur += c;
+    }
+  }
+  cells.push(cur);
+  return cells.map(c => c.trim());
+}
+
+function parseCSVText(text) {
+  return text.split(/\r?\n/)
+    .filter(l => l.length > 0)
+    .map(parseCSVLine);
+}
+
+function parseNumberSmart(val) {
+  if (val == null) return 0;
+  let s = String(val).trim();
+  if (!s || s === '-' || s === '—') return 0;
+  s = s.replace(/[$\s\u00A0]/g, '');
+  const hasComma = s.includes(',');
+  const hasDot = s.includes('.');
+  if (hasComma && hasDot) {
+    if (s.lastIndexOf(',') > s.lastIndexOf('.')) {
+      s = s.replace(/\./g, '').replace(',', '.');
+    } else {
+      s = s.replace(/,/g, '');
+    }
+  } else if (hasComma) {
+    const parts = s.split(',');
+    if (parts.length === 2 && parts[parts.length - 1].length <= 2) {
+      s = parts[0] + '.' + parts[1];
+    } else {
+      s = s.replace(/,/g, '');
+    }
+  }
+  const n = parseFloat(s);
+  return isNaN(n) ? 0 : n;
+}
+
+function setSyncStatus(text, kind) {
+  const el = document.getElementById('sync-status');
+  if (!el) return;
+  el.textContent = text;
+  el.className = 'hint ' + (kind ? 'sync-status-' + kind : '');
+}
+
+async function fetchCSVFromSheet(sheetId, sheetName) {
+  const url = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(sheetName)}`;
+  try {
+    const resp = await fetch(url, { mode: 'cors' });
+    if (!resp.ok) return null;
+    const text = await resp.text();
+    if (/^\s*<(?:!doctype|html)/i.test(text)) return null;
+    return text;
+  } catch (e) { return null; }
+}
+
+async function fetchCSVFirstSheet(sheetId) {
+  const url = `https://docs.google.com/spreadsheets/d/${sheetId}/export?format=csv`;
+  try {
+    const resp = await fetch(url, { mode: 'cors' });
+    if (!resp.ok) return null;
+    const text = await resp.text();
+    if (/^\s*<(?:!doctype|html)/i.test(text)) return null;
+    return text;
+  } catch (e) { return null; }
+}
+
+/* ---------------- Google Sheets import ---------------- */
+
+/* Read uploaded .xlsx file with all weekly tabs and import data for each */
+function onSheetFileUpload(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  setSyncStatus('Leyendo archivo Excel…', 'loading');
+
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const data = new Uint8Array(e.target.result);
+      const workbook = XLSX.read(data, { type: 'array' });
+
+      if (!state.weeklyUnits) state.weeklyUnits = {};
+
+      const weeklyResults = [];
+      let totalUpdated = 0;
+
+      for (const sheetName of workbook.SheetNames) {
+        // Match "SEMANA N" pattern (with case-insensitive variants)
+        const m = sheetName.match(/SEMANA\s*(\d+)/i);
+        if (!m) continue;
+        const semana = parseInt(m[1], 10);
+
+        const sheet = workbook.Sheets[sheetName];
+        const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
+
+        // Find TOTAL row and column headers
+        const result = parseWeeklySheet(rows);
+        if (!result) continue;
+
+        // Check if data is non-empty
+        const sumValues = Object.values(result.values).reduce((a, b) => a + (Number(b) || 0), 0);
+        if (sumValues === 0) {
+          weeklyResults.push({ semana, status: 'vacía' });
+          continue;
+        }
+
+        // Save to weeklyUnits
+        state.weeklyUnits[semana] = result.values;
+        weeklyResults.push({ semana, status: 'cargada', values: result.values });
+        totalUpdated++;
+      }
+
+      if (totalUpdated === 0) {
+        setSyncStatus('No se encontraron semanas con datos', 'err');
+        toast('El archivo no tiene hojas "SEMANA N" con datos en la fila TOTAL', 'error');
+        return;
+      }
+
+      // Apply the current week's data if available
+      const currentWeek = state.currentWeek || state.vars.semanaNum || 20;
+      if (state.weeklyUnits[currentWeek]) {
+        applyValuesFromSnapshot(state.weeklyUnits[currentWeek]);
+      }
+
+      saveState();
+      renderCosts();
+      recomputeAll();
+
+      const loaded = weeklyResults.filter(r => r.status === 'cargada').map(r => r.semana).join(', ');
+      const empty = weeklyResults.filter(r => r.status === 'vacía').map(r => r.semana).join(', ');
+      const msg = `${totalUpdated} semana(s) con datos: ${loaded}${empty ? ` · Vacías: ${empty}` : ''}`;
+      setSyncStatus(msg, 'ok');
+      toast(`Cargado: ${loaded}`, 'success');
+
+      // Reset file input so user can re-upload same file
+      event.target.value = '';
+    } catch (err) {
+      console.error(err);
+      setSyncStatus('Error al leer Excel: ' + err.message, 'err');
+      toast('No se pudo leer el archivo: ' + err.message, 'error');
+    }
+  };
+  reader.onerror = () => {
+    setSyncStatus('Error leyendo archivo', 'err');
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+/* Parse a sheet (rows from XLSX) and return {values: {col: val}} */
+function parseWeeklySheet(rows) {
+  const targetTokens = ['AIRBNB', 'CAMIONETA', 'BUCKET', 'TRAILER', 'COMBUSTIBLE', 'SEGUROS', 'IMPREVISTOS', 'OTROS', 'ADMINISTRACI', 'FOREMAN', 'DIRECTOR'];
+
+  let headerRowIdx = -1;
+  let header = [];
+  for (let i = 0; i < rows.length; i++) {
+    const upper = rows[i].map(c => String(c).toUpperCase());
+    const hits = targetTokens.filter(t => upper.some(c => c.includes(t))).length;
+    if (hits >= 3) {
+      headerRowIdx = i;
+      header = rows[i].map(c => String(c).trim());
+      break;
+    }
+  }
+  if (headerRowIdx < 0) return null;
+
+  const totalRowIdx = findTotalRow(rows, headerRowIdx);
+  if (totalRowIdx < 0) return null;
+
+  const totalRow = rows[totalRowIdx];
+  const values = {};
+  for (let c = 0; c < header.length; c++) {
+    const name = header[c];
+    if (!name || /^total$/i.test(name)) continue;
+    values[name] = parseNumberSmart(totalRow[c]);
+  }
+  return { values, headerRow: headerRowIdx, totalRow: totalRowIdx };
+}
+
+/* Apply values from a weekly snapshot to state.costs */
+function applyValuesFromSnapshot(snapshot) {
+  function normalize(s) {
+    return String(s).toUpperCase()
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^A-Z]/g, '');
+  }
+  const aliases = {
+    'AIRBNB':         ['AIRBNB'],
+    'CAMIONETA':      ['CAMIONETA'],
+    'BUCKET':         ['BUCKET'],
+    'TRAILER':        ['TRAILER'],
+    'COMBUSTIBLE':    ['COMBUSTIBLE', 'GASOLINA', 'OIL'],
+    'SEGUROS':        ['SEGUROS', 'SEGURO'],
+    'ADMINISTRACION': ['ADMINISTRACI', 'ADMON'],
+    'IMPREVISTOS':    ['IMPREVISTOS'],
+    'OTROS':          ['OTROS', 'OTRO'],
+  };
+  const normValues = {};
+  for (const [k, v] of Object.entries(snapshot || {})) {
+    normValues[normalize(k)] = (typeof v === 'number' ? v : parseNumberSmart(v));
+  }
+
+  state.costs.forEach(c => {
+    if (c.type !== 'flat') return;
+    const itemNorm = normalize(c.name);
+    let val = null;
+    if (normValues[itemNorm] != null) {
+      val = normValues[itemNorm];
+    } else {
+      for (const [key, aliasList] of Object.entries(aliases)) {
+        const keyNorm = normalize(key);
+        if (itemNorm.includes(keyNorm) || keyNorm.includes(itemNorm)) {
+          const vk = Object.keys(normValues).find(k =>
+            aliasList.some(a => k.includes(normalize(a)))
+          );
+          if (vk) val = normValues[vk];
+          break;
+        }
+      }
+    }
+    if (val != null) {
+      c.unit = val;
+      c.qty = 1;
+    }
+  });
+}
+
+async function importFromGSheet() {
+  const urlInput = document.getElementById('g-url');
+  const url = (urlInput && urlInput.value && urlInput.value.trim()) || state.gsheetUrl || '';
+
+  if (!url) {
+    setSyncStatus('Falta la URL del sheet', 'err');
+    return;
+  }
+  const sheetId = extractSheetId(url);
+  if (!sheetId) {
+    setSyncStatus('URL inválida', 'err');
+    return;
+  }
+
+  state.gsheetUrl = url;
+  saveState();
+  setSyncStatus('Sincronizando con Google Sheet…', 'loading');
+
+  const buffer = await fetchSheetXlsx(sheetId);
+  if (!buffer) {
+    setSyncStatus('No se pudo cargar el sheet (revisa permisos)', 'err');
+    toast('Asegúrate de que el sheet sea visible para "Cualquiera con el enlace"', 'error');
+    return;
+  }
+
+  try {
+    processWorkbook(buffer);
+  } catch (e) {
+    console.error(e);
+    setSyncStatus('Error procesando el sheet: ' + e.message, 'err');
+  }
+}
+
+/* Fetch the .xlsx export of a public Google Sheet. Tries direct fetch first, then CORS proxies. */
+async function fetchSheetXlsx(sheetId) {
+  const exportUrl = `https://docs.google.com/spreadsheets/d/${sheetId}/export?format=xlsx`;
+
+  // Try direct (works if sheet is public AND no CORS block)
+  try {
+    const r = await fetch(exportUrl, { mode: 'cors' });
+    if (r.ok) {
+      const buf = await r.arrayBuffer();
+      if (buf.byteLength > 1000) return new Uint8Array(buf);
+    }
+  } catch (e) { /* fall through */ }
+
+  // Try CORS proxies
+  const proxies = [
+    `https://corsproxy.io/?url=${encodeURIComponent(exportUrl)}`,
+    `https://api.allorigins.win/raw?url=${encodeURIComponent(exportUrl)}`,
+    `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(exportUrl)}`,
+  ];
+  for (const proxyUrl of proxies) {
+    try {
+      const r = await fetch(proxyUrl);
+      if (!r.ok) continue;
+      const buf = await r.arrayBuffer();
+      if (buf.byteLength > 1000) return new Uint8Array(buf);
+    } catch (e) { /* try next */ }
+  }
+  return null;
+}
+
+/* Parse all SEMANA tabs from the workbook and load weekly snapshots. Applies the current active week. */
+function processWorkbook(uint8Buffer) {
+  const workbook = XLSX.read(uint8Buffer, { type: 'array' });
+  if (!state.weeklyUnits) state.weeklyUnits = {};
+
+  const loaded = [];
+  const empty = [];
+
+  for (const sheetName of workbook.SheetNames) {
+    const m = sheetName.match(/SEMANA\s*(\d+)/i);
+    if (!m) continue;
+    const semana = parseInt(m[1], 10);
+
+    const sheet = workbook.Sheets[sheetName];
+    const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
+    const result = parseWeeklySheet(rows);
+    if (!result) { empty.push(semana); continue; }
+
+    const sumValues = Object.values(result.values).reduce((a, b) => a + (Number(b) || 0), 0);
+    if (sumValues === 0) { empty.push(semana); continue; }
+
+    state.weeklyUnits[semana] = result.values;
+    loaded.push(semana);
+  }
+
+  if (loaded.length === 0) {
+    setSyncStatus('Sheet leído pero sin semanas con datos', 'err');
+    return;
+  }
+
+  // Apply current week's data
+  const currentWeek = state.currentWeek || state.vars.semanaNum || loaded[0];
+  if (state.weeklyUnits[currentWeek]) {
+    applyValuesFromSnapshot(state.weeklyUnits[currentWeek]);
+  } else {
+    // Active week has no data — switch to the first loaded week
+    state.currentWeek = loaded[0];
+    state.vars.semanaNum = loaded[0];
+    const sInput = document.getElementById('g-semana');
+    if (sInput) sInput.value = loaded[0];
+    updateWeekBadge(loaded[0]);
+    applyValuesFromSnapshot(state.weeklyUnits[loaded[0]]);
+  }
+
+  state.lastSync = { timestamp: new Date().toISOString(), loaded };
+  saveState();
+  renderCosts();
+  recomputeAll();
+
+  const ts = new Date().toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' });
+  const msg = `Sincronizado: ${loaded.length} semana(s) [${loaded.join(', ')}]${empty.length ? ` · Vacías: ${empty.join(', ')}` : ''} · ${ts}`;
+  setSyncStatus(msg, 'ok');
+  toast(`Sincronizado: ${loaded.length} semanas`, 'success');
+}
+
+/* Use Claude API + Google Drive MCP to read the specific week's data — bypasses CORS entirely */
+async function fetchViaClaudeAPI(sheetId, semana) {
+  try {
+    const response = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 2000,
+        messages: [{
+          role: "user",
+          content: `Lee el Google Sheet con fileId="${sheetId}" usando la herramienta read_file_content de Google Drive.
+
+El archivo tiene varias pestañas/hojas: SEMANA 20, SEMANA 21, SEMANA 22, ..., SEMANA 29. Busca específicamente la sección de "SEMANA ${semana}".
+
+En esa sección:
+1. Identifica las columnas: AIRBNB, Camioneta, Bucket, Trailer, Foreman, Combustible, Seguros, Director, Administración, Imprevistos, OTROS
+2. Encuentra la fila etiquetada "TOTAL" (suele ser la fila 18) — es la fila con los totales agregados de cada columna
+3. Para cada columna, extrae el valor numérico en la fila TOTAL. Si la celda muestra "-", "—" o está vacía, usa 0. Acepta formato europeo (177,38 = 177.38).
+
+IMPORTANTE: Responde ÚNICAMENTE con JSON válido. Sin backticks de código, sin texto antes o después, sin explicaciones.
+
+Formato exacto:
+{"sheetName":"SEMANA ${semana}","values":{"AIRBNB":177.38,"Camioneta":88.76,"Bucket":16.67,"Trailer":39,"Combustible":21.35,"Seguros":0,"Administracion":0,"Imprevistos":6.26,"OTROS":0}}
+
+Si la pestaña SEMANA ${semana} no existe o está completamente vacía:
+{"error":"Semana ${semana} no tiene datos en el sheet"}`
+        }],
+        mcp_servers: [{
+          type: "url",
+          url: "https://drivemcp.googleapis.com/mcp/v1",
+          name: "google-drive"
+        }]
+      })
+    });
+
+    if (!response.ok) {
+      const txt = await response.text().catch(() => '');
+      return { error: `API ${response.status}${txt ? ': ' + txt.slice(0, 80) : ''}` };
+    }
+
+    const data = await response.json();
+    const textParts = (data.content || [])
+      .filter(b => b.type === "text")
+      .map(b => b.text);
+
+    if (textParts.length === 0) {
+      return { error: 'Sin respuesta del modelo' };
+    }
+    const fullText = textParts.join("\n").trim();
+
+    // Parse JSON, tolerating possible code fences or surrounding text
+    let json;
+    try {
+      const cleaned = fullText.replace(/```json/gi, '').replace(/```/g, '').trim();
+      try {
+        json = JSON.parse(cleaned);
+      } catch (e) {
+        const m = cleaned.match(/\{[\s\S]*\}/);
+        if (m) json = JSON.parse(m[0]);
+        else return { error: 'Respuesta no es JSON válido' };
+      }
+    } catch (e) {
+      return { error: 'Parse: ' + e.message };
+    }
+
+    return json;
+  } catch (e) {
+    return { error: 'Red: ' + e.message };
+  }
+}
+
+/* Try multiple public CORS proxies (fallback only, rarely needed) */
+async function fetchViaProxies(targetUrl) {
+  const proxies = [
+    `https://corsproxy.io/?url=${encodeURIComponent(targetUrl)}`,
+    `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`,
+    `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(targetUrl)}`,
+  ];
+  for (const proxyUrl of proxies) {
+    try {
+      const resp = await fetch(proxyUrl, { mode: 'cors' });
+      if (!resp.ok) continue;
+      const text = await resp.text();
+      if (!text || /^\s*<(?:!doctype|html)/i.test(text)) continue;
+      return text;
+    } catch (e) { /* try next */ }
+  }
+  return null;
+}
+
+async function fetchCSVViaProxy(sheetId, sheetName) {
+  const target = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(sheetName)}`;
+  return fetchViaProxies(target);
+}
+
+async function fetchCSVFirstSheetViaProxy(sheetId) {
+  const target = `https://docs.google.com/spreadsheets/d/${sheetId}/export?format=csv`;
+  return fetchViaProxies(target);
+}
+
+/* Find TOTAL row with 3-tier fallback */
+function findTotalRow(rows, headerRowIdx) {
+  const start = (headerRowIdx >= 0 ? headerRowIdx : -1) + 1;
+  // Method 1: exact match "TOTAL" or "Totales"
+  for (let i = start; i < rows.length; i++) {
+    if (rows[i].some(c => /^\s*total(es)?\s*$/i.test(String(c)))) return i;
+  }
+  // Method 2: cell contains the word "total"
+  for (let i = start; i < rows.length; i++) {
+    if (rows[i].some(c => /\btotal/i.test(String(c)))) return i;
+  }
+  // Method 3: last row with at least 2 numeric values > 0
+  for (let i = rows.length - 1; i >= start; i--) {
+    let n = 0;
+    for (const cell of rows[i]) {
+      const v = parseNumberSmart(cell);
+      if (v > 0) n++;
+    }
+    if (n >= 2) return i;
+  }
+  return -1;
+}
+
+function applyGSheetData(rows, usedSheetName, semana) {
+  const targetTokens = ['AIRBNB', 'CAMIONETA', 'BUCKET', 'TRAILER', 'COMBUSTIBLE', 'SEGUROS', 'IMPREVISTOS', 'OTROS', 'ADMINISTRACI', 'FOREMAN', 'DIRECTOR'];
+
+  let headerRowIdx = -1;
+  let header = [];
+  for (let i = 0; i < rows.length; i++) {
+    const upper = rows[i].map(c => String(c).toUpperCase());
+    const hits = targetTokens.filter(t => upper.some(c => c.includes(t))).length;
+    if (hits >= 3) {
+      headerRowIdx = i;
+      header = rows[i].map(c => String(c).trim());
+      break;
+    }
+  }
+
+  if (headerRowIdx < 0) {
+    setSyncStatus('No se encontró el header', 'err');
+    toast('No se encontraron las columnas (Airbnb, Camioneta, ...) en el sheet', 'error');
+    return;
+  }
+
+  // Find TOTAL row with 3-tier fallback
+  let totalRowIdx = findTotalRow(rows, headerRowIdx);
+
+  if (totalRowIdx < 0) {
+    setSyncStatus('No se encontró fila TOTAL', 'err');
+    toast('No se encontró la fila TOTAL en el sheet', 'error');
+    return;
+  }
+
+  const totalRow = rows[totalRowIdx];
+  // Align totalRow to header if TOTAL label is offsetting columns
+  let alignedTotal = totalRow.slice();
+  if (alignedTotal.length > header.length) {
+    const labelIdx = alignedTotal.findIndex(c => /^total(es)?$/i.test(String(c).trim()));
+    if (labelIdx >= 0) alignedTotal.splice(labelIdx, 1);
+  }
+  const colValues = {};
+  for (let c = 0; c < header.length; c++) {
+    const name = header[c];
+    if (!name || /^total$/i.test(name)) continue;
+    const v = parseNumberSmart(alignedTotal[c]);
+    colValues[name.toUpperCase()] = v;
+  }
+
+  const aliases = {
+    'AIRBNB':         ['AIRBNB'],
+    'CAMIONETA':      ['CAMIONETA'],
+    'BUCKET':         ['BUCKET'],
+    'TRAILER':        ['TRAILER'],
+    'COMBUSTIBLE':    ['COMBUSTIBLE', 'GASOLINA', 'OIL'],
+    'SEGUROS':        ['SEGUROS', 'SEGURO'],
+    'ADMINISTRACION': ['ADMINISTRACI', 'ADMON'],
+    'IMPREVISTOS':    ['IMPREVISTOS'],
+    'OTROS':          ['OTROS', 'OTRO'],
+  };
+
+  function normalize(s) {
+    return String(s).toUpperCase()
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^A-Z]/g, '');
+  }
+
+  let updated = 0;
+  state.costs.forEach(c => {
+    if (c.type !== 'flat') return;
+    const itemNorm = normalize(c.name);
+    for (const [key, tokens] of Object.entries(aliases)) {
+      const keyNorm = normalize(key);
+      if (itemNorm.includes(keyNorm) || keyNorm.includes(itemNorm)) {
+        const colKey = Object.keys(colValues).find(k => {
+          const clean = normalize(k);
+          return tokens.some(t => clean.includes(normalize(t)));
+        });
+        if (colKey != null) {
+          const val = colValues[colKey];
+          c.unit = val;   // apply even 0 — column was present
+          c.qty = 1;
+          updated++;
+        }
+        break;
+      }
+    }
+  });
+
+  state.lastSync = {
+    semana, sheetName: usedSheetName,
+    timestamp: new Date().toISOString(),
+    updated,
+  };
+  saveWeeklySnapshot(semana);
+  state.currentWeek = semana;
+  saveState();
+  renderCosts();
+  recomputeAll();
+
+  const ts = new Date().toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' });
+  setSyncStatus(`Semana ${semana} (${usedSheetName}) · ${updated} items · ${ts}`, 'ok');
+  toast(`Importado: ${updated} items de "${usedSheetName}"`, 'success');
+}
+
+/* Update the visual badge showing current active week */
+function updateWeekBadge(week) {
+  const el = document.getElementById('current-week-badge');
+  if (el) el.textContent = `Semana ${week}`;
+}
+
+/* Save current cost units to weekly snapshot */
+function saveWeeklySnapshot(week) {
+  if (!state.weeklyUnits) state.weeklyUnits = {};
+  const snap = {};
+  state.costs.forEach(c => { if (c.type === 'flat') snap[c.name] = c.unit; });
+  state.weeklyUnits[week] = snap;
+}
+
+function bindGSheetInputs() {
+  const u = document.getElementById('g-url');
+  const s = document.getElementById('g-semana');
+  if (u) {
+    u.value = state.gsheetUrl || DEFAULT_GSHEET_URL;
+    u.addEventListener('change', () => {
+      state.gsheetUrl = u.value;
+      saveState();
+    });
+  }
+  if (s) {
+    if (state.vars.semanaNum) s.value = state.vars.semanaNum;
+    if (!state.currentWeek) state.currentWeek = state.vars.semanaNum || 20;
+    s.addEventListener('change', () => {
+      const newWeek = parseInt(s.value, 10) || 1;
+      if (newWeek === state.currentWeek) return;
+      switchToWeek(newWeek);
+    });
+  }
+  if (state.lastSync) {
+    const ls = state.lastSync;
+    const dt = new Date(ls.timestamp);
+    const ts = dt.toLocaleString('es-CO', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+    setSyncStatus(`Semana ${ls.semana} (${ls.sheetName}) · ${ls.updated} items · ${ts}`, 'ok');
+  }
+  // Bind paste-total modal backdrop close
+  const ptm = document.getElementById('paste-total-modal');
+  if (ptm) ptm.addEventListener('click', (e) => {
+    if (e.target.id === 'paste-total-modal') closePasteTotal();
+  });
+}
+
+/* Save current week's unit values and switch to a new week */
+function switchToWeek(newWeek) {
+  if (!state.weeklyUnits) state.weeklyUnits = {};
+
+  // Save current week's units before switching
+  const currentWeek = state.currentWeek;
+  if (currentWeek) {
+    const snapshot = {};
+    state.costs.forEach(c => {
+      if (c.type === 'flat') snapshot[c.name] = c.unit;
+    });
+    state.weeklyUnits[currentWeek] = snapshot;
+  }
+
+  // Switch to new week
+  state.currentWeek = newWeek;
+  state.vars.semanaNum = newWeek;
+  updateWeekBadge(newWeek);
+
+  // Load new week's units if we have a snapshot
+  if (state.weeklyUnits[newWeek]) {
+    applyValuesFromSnapshot(state.weeklyUnits[newWeek]);
+    setSyncStatus(`Editando Semana ${newWeek} (guardada localmente)`, 'ok');
+  } else {
+    setSyncStatus(`Semana ${newWeek} — sin datos. Sube el Excel o ingresa manualmente.`, '');
+  }
+
+  saveState();
+  renderCosts();
+  recomputeAll();
+  toast(`Cambiado a Semana ${newWeek}`, 'success');
+}
+
+/* Manual paste fallback for TOTAL row */
+function openPasteTotal(autoTriggered) {
+  document.getElementById('paste-total-area').value = '';
+  document.getElementById('paste-total-modal').classList.add('show');
+  setTimeout(() => document.getElementById('paste-total-area').focus(), 100);
+  if (autoTriggered) {
+    toast('Bloqueo de red — pega los datos manualmente', 'error');
+  }
+}
+
+function closePasteTotal() {
+  document.getElementById('paste-total-modal').classList.remove('show');
+}
+
+function applyPasteTotal() {
+  const txt = document.getElementById('paste-total-area').value;
+  if (!txt.trim()) { closePasteTotal(); return; }
+
+  // Parse the pasted text (tab or comma separated)
+  const lines = txt.split(/\r?\n/).filter(l => l.trim());
+  const rows = lines.map(l => {
+    // Use tab if present, otherwise comma
+    const sep = l.includes('\t') ? '\t' : ',';
+    return l.split(sep).map(c => c.trim());
+  });
+
+  const semana = parseInt(document.getElementById('g-semana').value, 10) || state.vars.semanaNum || 0;
+
+  // Find header row (with item names) and TOTAL row using flexible matching
+  const targetTokens = ['AIRBNB', 'CAMIONETA', 'BUCKET', 'TRAILER', 'COMBUSTIBLE', 'SEGUROS', 'IMPREVISTOS', 'OTROS', 'ADMINISTRACI'];
+  let headerIdx = -1;
+  for (let i = 0; i < rows.length; i++) {
+    const upper = rows[i].map(c => String(c).toUpperCase());
+    const hits = targetTokens.filter(t => upper.some(c => c.includes(t))).length;
+    if (hits >= 2) { headerIdx = i; break; }
+  }
+  let totalIdx = findTotalRow(rows, headerIdx);
+
+  // If only one row pasted with TOTAL at start, use default headers
+  let header = headerIdx >= 0 ? rows[headerIdx] : null;
+  let totalRow = totalIdx >= 0 ? rows[totalIdx] : null;
+
+  if (!totalRow) {
+    // Maybe user pasted only the TOTAL row without the word "TOTAL"
+    // Assume it's the last row pasted
+    if (rows.length === 1) totalRow = rows[0];
+    else if (rows.length >= 1) totalRow = rows[rows.length - 1];
+  }
+
+  if (!totalRow) {
+    toast('No se detectó la fila TOTAL', 'error');
+    return;
+  }
+
+  // Default header (matches TYSA std columns - 11 data columns)
+  const STD_HEADER = ['AIRBNB', 'Camioneta', 'Bucket', 'Trailer', 'Foreman', 'Combustible', 'Seguros', 'Director', 'Administración', 'Imprevistos', 'OTROS'];
+
+  // Default header if not provided
+  if (!header) header = STD_HEADER.slice();
+
+  // Strip leading non-data cells from totalRow (TOTAL label, empty A/B columns)
+  let alignedTotal = totalRow.slice();
+  // Remove leading cells while we have more cells than expected, and the leading cells aren't data
+  while (alignedTotal.length > header.length) {
+    const first = String(alignedTotal[0]).trim();
+    // If it's empty, a label like "TOTAL", or non-numeric, strip it
+    if (first === '' || /^total/i.test(first) || (isNaN(parseNumberSmart(first)) || parseNumberSmart(first) === 0) && !/^[-—]$/.test(first)) {
+      alignedTotal.shift();
+    } else {
+      break;
+    }
+  }
+  // Also strip leading empty cells from header if header longer than data
+  while (header.length > alignedTotal.length && (!header[0] || !String(header[0]).trim())) {
+    header = header.slice(1);
+  }
+  // Strip "TOTAL"-like header cells too
+  while (header.length > alignedTotal.length && header[0] && /^total/i.test(String(header[0]).trim())) {
+    header = header.slice(1);
+  }
+
+  // Build values map by matching header columns to total values
+  const valuesMap = {};
+  for (let c = 0; c < header.length && c < alignedTotal.length; c++) {
+    const name = String(header[c] || '').trim();
+    if (!name || /^total(es)?$/i.test(name)) continue;
+    valuesMap[name] = parseNumberSmart(alignedTotal[c]);
+  }
+
+  if (Object.keys(valuesMap).length === 0) {
+    toast('No se detectaron columnas válidas', 'error');
+    return;
+  }
+
+  applyValuesMap(valuesMap, `Semana ${semana} (manual)`, semana);
+  closePasteTotal();
+}
+
+/* Apply a values map (column name → number) to costs */
+function applyValuesMap(valuesMap, sheetName, semana) {
+  function normalize(s) {
+    return String(s).toUpperCase()
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^A-Z]/g, '');
+  }
+
+  const aliases = {
+    'AIRBNB':         ['AIRBNB'],
+    'CAMIONETA':      ['CAMIONETA'],
+    'BUCKET':         ['BUCKET'],
+    'TRAILER':        ['TRAILER'],
+    'COMBUSTIBLE':    ['COMBUSTIBLE', 'GASOLINA', 'OIL'],
+    'SEGUROS':        ['SEGUROS', 'SEGURO'],
+    'ADMINISTRACION': ['ADMINISTRACI', 'ADMON'],
+    'IMPREVISTOS':    ['IMPREVISTOS'],
+    'OTROS':          ['OTROS', 'OTRO'],
+  };
+
+  const normValues = {};
+  for (const [k, v] of Object.entries(valuesMap || {})) {
+    normValues[normalize(k)] = (typeof v === 'number' ? v : parseNumberSmart(v));
+  }
+
+  // Detect if the entire import is empty (all zeros) — likely the sheet's week is empty
+  const totalImported = Object.values(normValues).reduce((a, b) => a + (Number(b) || 0), 0);
+  if (totalImported === 0) {
+    setSyncStatus(`Semana ${semana}: datos vacíos — no se importó`, 'err');
+    toast(`Semana ${semana} parece estar vacía en tu sheet. Edita los valores manualmente o llena la pestaña en Google Sheets primero.`, 'error');
+    return;
+  }
+
+  let updated = 0;
+  const updatedNames = [];
+  const skippedNames = [];
+  state.costs.forEach(c => {
+    if (c.type !== 'flat') return;
+    const itemNorm = normalize(c.name);
+    let val = null;
+    let columnPresent = false;
+
+    // Direct match — apply the value (even if 0) if the column is in the imported data
+    if (normValues[itemNorm] != null) {
+      val = normValues[itemNorm];
+      columnPresent = true;
+    } else {
+      // Try via aliases
+      for (const [key, aliasList] of Object.entries(aliases)) {
+        const keyNorm = normalize(key);
+        if (itemNorm.includes(keyNorm) || keyNorm.includes(itemNorm)) {
+          const vk = Object.keys(normValues).find(k =>
+            aliasList.some(a => k.includes(normalize(a)))
+          );
+          if (vk) {
+            val = normValues[vk];
+            columnPresent = true;
+          }
+          break;
+        }
+      }
+    }
+
+    if (columnPresent) {
+      c.unit = val;       // apply even if 0 or "-" (parsed to 0)
+      c.qty = 1;
+      updated++;
+      updatedNames.push(c.name + (val > 0 ? ' $' + val : ' $0'));
+    } else {
+      skippedNames.push(c.name);
+    }
+  });
+
+  // Diagnostic logging
+  console.log('[Import Semana ' + semana + ']');
+  console.log('  Valores recibidos:', valuesMap);
+  console.log('  Valores normalizados:', normValues);
+  console.log('  ✓ Actualizados:', updatedNames);
+  console.log('  ✗ No actualizados:', skippedNames);
+
+  state.lastSync = {
+    semana, sheetName,
+    timestamp: new Date().toISOString(),
+    updated,
+  };
+  saveWeeklySnapshot(semana);
+  state.currentWeek = semana;
+  // Also update the semana input field
+  const sInput = document.getElementById('g-semana');
+  if (sInput) sInput.value = semana;
+  state.vars.semanaNum = semana;
+  saveState();
+  renderCosts();
+  recomputeAll();
+
+  const ts = new Date().toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' });
+  const updatedShort = updatedNames.length > 0 ? updatedNames.join(', ') : 'ninguno';
+  setSyncStatus(`Sem ${semana} · ${updated}: ${updatedShort} · ${ts}`, 'ok');
+  toast(`Importado: ${updated} items — ${updatedShort}`, 'success');
+}
+
+/* ---------------- Toast ---------------- */
+let toastTimer = null;
+function toast(msg, kind='') {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = 'toast show' + (kind ? ' ' + kind : '');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    el.className = 'toast' + (kind ? ' ' + kind : '');
+  }, 2200);
+}
+
+/* ---------------- Helpers ---------------- */
+function escapeHtml(s) {
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+/* ---------------- Boot ---------------- */
+(async function() {
+  await loadState();
+  if (!state.currentWeek) state.currentWeek = state.vars.semanaNum || 20;
+  renderVars();
+  renderCosts();
+  bindVarInputs();
+  bindGSheetInputs();
+  updateWeekBadge(state.currentWeek);
+  recomputeAll();
+
+  // Auto-sync with Google Sheet on load (silent — falls back gracefully if it fails)
+  if (state.gsheetUrl) {
+    setTimeout(() => { importFromGSheet().catch(()=>{}); }, 600);
+  }
+})();
+
+// Close modal on backdrop click
+document.getElementById('paste-modal').addEventListener('click', (e) => {
+  if (e.target.id === 'paste-modal') closePaste();
+});
+
+// ESC key closes modal
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closePaste();
+});
+</script>
+</body>
+</html>
