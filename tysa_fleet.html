@@ -272,7 +272,7 @@ const I18N = {
   es:{sub:"Hoja de vida por vehículo",fleet:"Flota TYSA",vehicles:"vehículos",updated:"Datos en vivo del Google Sheet",
     kOverdue:"Vencidos",kSoon:"Próximos",kOpenOT:"OTs abiertas",kActive:"Activos",
     resp:"Responsable",mileage:"Millaje",plate:"Placa",back:"← Atrás",addVeh:"Agregar vehículo",
-    print:"Imprimir hoja de vida",report:"Report (EN) → PDF",
+    print:"Imprimir hoja de vida",report:"Report (EN) → PDF",delVeh:"🗑 Eliminar vehículo",delConfirm1:"¿Seguro que quieres eliminar {ID} y TODO su historial (inspecciones, tanqueos, lavadas, órdenes y plan)? Esta acción no se puede deshacer.",delConfirm2:"ÚLTIMA CONFIRMACIÓN: se borrará {ID} definitivamente del Sheet. ¿Continuar?",delOk:"✔ Vehículo eliminado",
     specVin:"VIN",specYear:"Año",specBrand:"Marca / Modelo",specResp:"Responsable",specMi:"Millaje actual",specMiDate:"Últ. lectura",specPlate:"Placa",
     secDocs:"Documentos",docTitle:"Título del vehículo",docIns:"Póliza de seguro",docOpen:"Ver",docMiss:"Sin cargar",docUpload:"📎 Subir documento",
     insExp:"Vence",insExpired:"SEGURO VENCIDO",insSoon:"Seguro por vencer",
@@ -297,7 +297,7 @@ const I18N = {
   en:{sub:"Vehicle maintenance record",fleet:"TYSA Fleet",vehicles:"vehicles",updated:"Live data from Google Sheets",
     kOverdue:"Overdue",kSoon:"Due soon",kOpenOT:"Open WOs",kActive:"Active",
     resp:"Assigned to",mileage:"Mileage",plate:"Plate",back:"← Back",addVeh:"Add vehicle",
-    print:"Print record",report:"Report (EN) → PDF",
+    print:"Print record",report:"Report (EN) → PDF",delVeh:"🗑 Delete vehicle",delConfirm1:"Delete {ID} and ALL its history (inspections, fuel, washes, work orders, plan)? This cannot be undone.",delConfirm2:"FINAL CONFIRMATION: {ID} will be permanently removed. Continue?",delOk:"✔ Vehicle deleted",
     specVin:"VIN",specYear:"Year",specBrand:"Make / Model",specResp:"Assigned to",specMi:"Current mileage",specMiDate:"Last reading",specPlate:"Plate",
     secDocs:"Documents",docTitle:"Vehicle title",docIns:"Insurance policy",docOpen:"Open",docMiss:"Not uploaded",docUpload:"📎 Upload document",
     insExp:"Expires",insExpired:"INSURANCE EXPIRED",insSoon:"Insurance expiring",
@@ -374,21 +374,34 @@ function rowsAfterHeader(rows,anchor){
   return i<0?[]:rows.slice(i+1).filter(r=>norm(r[0])!=="");
 }
 async function loadAll(){
-  const safe=n=>fetchCsv(n).catch(()=>[]);
-  const [rv,rp,ri,ro,rt,rl,rc,rcfg]=await Promise.all([
-    fetchCsv("Vehiculos"),fetchCsv("Plan_Preventivo"),
-    safe("Inspecciones"),safe("Ordenes_Trabajo"),
-    safe("Tanqueos"),safe("Lavadas"),safe("Conductores"),safe("Config")]);
-  // auto-configuración: el Apps Script registra su URL en la pestaña Config
-  if(!SRC.scriptUrl){
-    const row=(rcfg||[]).find(r=>norm(r[0]).toLowerCase()==="scripturl");
-    if(row&&/^https:\/\/script\.google\.com\//.test(norm(row[1])))SRC.scriptUrl=norm(row[1]);
+  let rv,rp,ri,ro,rt,rl,rc;
+  let porScript=false;
+  // Canal principal: el Apps Script sirve todas las pestañas en un solo viaje
+  if(SRC.scriptUrl){
+    try{
+      const r=await fetch(SRC.scriptUrl+"?data=1",{redirect:"follow"});
+      const j=await r.json();
+      if(j&&j.ok&&j.tabs){
+        rv=j.tabs["Vehiculos"]||[];rp=j.tabs["Plan_Preventivo"]||[];
+        ri=j.tabs["Inspecciones"]||[];ro=j.tabs["Ordenes_Trabajo"]||[];
+        rt=j.tabs["Tanqueos"]||[];rl=j.tabs["Lavadas"]||[];rc=j.tabs["Conductores"]||[];
+        porScript=true;
+      }
+    }catch(e){}
+  }
+  // Respaldo: lectura CSV directa del Sheet publicado
+  if(!porScript){
+    const safe=n=>fetchCsv(n).catch(()=>[]);
+    [rv,rp,ri,ro,rt,rl,rc]=await Promise.all([
+      fetchCsv("Vehiculos"),fetchCsv("Plan_Preventivo"),
+      safe("Inspecciones"),safe("Ordenes_Trabajo"),
+      safe("Tanqueos"),safe("Lavadas"),safe("Conductores")]);
   }
   const veh=rowsAfterHeader(rv,"id veh").map(r=>({id:norm(r[0]),plate:norm(r[1]),type:norm(r[2]),brand:norm(r[3]),model:norm(r[4]),year:norm(r[5]),vin:norm(r[6]),resp:norm(r[7]),mi:norm(r[8]),miDate:norm(r[9]),state:norm(r[10]),notes:norm(r[11]),titleLink:norm(r[12]),insLink:norm(r[13]),insExp:norm(r[14])}));
   const plan=rowsAfterHeader(rp,"id veh").map(r=>({vid:norm(r[0]),task:norm(r[1]),lastDate:norm(r[4]),lastMi:norm(r[5]),nextMi:norm(r[6]),nextDate:norm(r[7]),status:norm(r[9]),sys:norm(r[10])}));
   const insp=rowsAfterHeader(ri,"fecha").map(r=>({date:norm(r[0]),vid:norm(r[1]),driver:norm(r[2]),mi:norm(r[3]),items:{Llantas:norm(r[4]),Frenos:norm(r[5]),Luces:norm(r[6]),Fluidos:norm(r[7]),Fugas:norm(r[8]),"Boom/Hidráulico":norm(r[9]),Seguridad:norm(r[10])},fit:norm(r[11]),obs:norm(r[12]),photos:norm(r[13])}));
   const ots=rowsAfterHeader(ro,"ot").map(r=>({ot:norm(r[0]),date:norm(r[1]),vid:norm(r[2]),type:norm(r[3]),origin:norm(r[4]),desc:norm(r[5]),shop:norm(r[6]),status:norm(r[7]),closed:norm(r[8]),parts:norm(r[9]),labor:norm(r[10]),total:norm(r[11]),docs:norm(r[12]),notes:norm(r[13])}));
-  const fuel=rowsAfterHeader(rt,"fecha").map(r=>({date:norm(r[0]),vid:norm(r[1]),driver:norm(r[2]),mi:norm(r[3]),gal:norm(r[4]),cost:norm(r[5]),ppg:norm(r[6]),station:norm(r[7]),receipt:norm(r[8])}));
+  const fuel=rowsAfterHeader(rt,"fecha").map(r=>({date:norm(r[0]),vid:norm(r[1]),driver:norm(r[2]),mi:norm(r[3]),gal:norm(r[4]),cost:norm(r[5]),ppg:norm(r[6]),station:norm(r[7]),receipt:norm(r[8]),defGal:norm(r[9]||""),defCost:norm(r[10]||"")}));
   const wash=rowsAfterHeader(rl,"fecha").map(r=>({date:norm(r[0]),vid:norm(r[1]),who:norm(r[2]),kind:norm(r[3]),cost:norm(r[4]),place:norm(r[5]),photos:norm(r[6]),notes:norm(r[7])}));
   const crew=rowsAfterHeader(rc,"nombre").map(r=>({name:norm(r[0]),role:norm(r[1]),phone:norm(r[2]),veh:norm(r[3]),licExp:norm(r[4]),state:norm(r[5])}));
   DATA={veh,plan,insp,ots,fuel,wash,crew};
@@ -764,8 +777,28 @@ function renderVehicle(vid){
 
     <div class="section"><h3>${t("secInsp")}<span class="count">${s.insp.length}</span></h3>
       <div class="body">${inspSorted.length?`<table><thead><tr><th>${t("thDate")}</th><th>${t("thDriver")}</th><th>${t("thMi")}</th><th>${t("thFails")}</th><th>${t("thFit")}</th><th>${t("thObs")}</th><th>${t("thPhotos")}</th></tr></thead><tbody>${inspRows}</tbody></table>`:`<div class="empty">${t("none")}</div>`}</div>
+    </div>
+
+    <div style="text-align:right;margin:26px 0 8px">
+      <button onclick="eliminarVehiculo('${esc(v.id).replace(/'/g,"\\'")}')"
+        style="background:#fff;border:2px solid #E5B8B4;color:#B3261E;border-radius:10px;padding:10px 16px;font-size:13px;font-weight:bold;cursor:pointer">${t("delVeh")}</button>
     </div>`;
 }
+window.eliminarVehiculo=async function(vid){
+  if(!confirm(t("delConfirm1").replace("{ID}",vid)))return;
+  if(!confirm(t("delConfirm2").replace("{ID}",vid)))return;
+  try{
+    await sendAction({tipo:"deleteVehicle",vehiculo:vid});
+    DATA.veh=DATA.veh.filter(v=>v.id!==vid);
+    DATA.plan=(DATA.plan||[]).filter(x=>x.vid!==vid);
+    DATA.insp=(DATA.insp||[]).filter(x=>x.vid!==vid);
+    DATA.ots=(DATA.ots||[]).filter(x=>x.vid!==vid);
+    DATA.fuel=(DATA.fuel||[]).filter(x=>x.vid!==vid);
+    DATA.wash=(DATA.wash||[]).filter(x=>x.vid!==vid);
+    toast(t("delOk"));
+    go("#/");
+  }catch(e){alert("❌ No se pudo eliminar. Intenta de nuevo.")}
+};
 window.printEN=()=>{const prev=lang;lang="en";render();setTimeout(()=>{window.print();lang=prev;render()},150)};
 
 /* ---------- marcar tarea preventiva como hecha ---------- */
@@ -816,6 +849,15 @@ function renderNewVehicle(){
   <div class="formcard frm">
     <h1>＋ Nuevo vehículo</h1>
     <div class="lead">Se guarda directo en el Sheet — no tienes que abrirlo.</div>
+    <div style="background:var(--paper2,#f2f8f3);border:2px dashed var(--g2,#19B269);border-radius:12px;padding:14px;margin:10px 0 14px">
+      <b>📷 Escanear el título</b><br>
+      <span style="font-size:13px;opacity:.75">Tómale foto al título del vehículo y la app llena los datos sola</span><br>
+      <label class="donebtn" style="display:inline-block;margin-top:8px;cursor:pointer">📷 Tomar / subir foto del título
+        <input type="file" accept="image/*" capture="environment" style="display:none" onchange="escanearTitulo(this)">
+      </label>
+      <div id="scanMsg" style="font-size:13px;margin-top:6px;font-weight:bold">${esc(f.scanInfo||"")}</div>
+      ${f.tituloFoto?'<div style="font-size:12px;margin-top:4px">📎 Foto del título lista — se guardará en Drive junto con el vehículo</div>':""}
+    </div>
     <div class="two">
       <div><label>ID</label><input class="mono" id="fId" value="${esc(f.id??nextVehId())}" placeholder="Ej: BUCKET-3, RAM-2500..."></div>
       <div><label>Placa</label><input class="mono" id="fPlate" value="${esc(f.plate||"")}" placeholder="ABC-1234"></div>
@@ -839,7 +881,7 @@ function renderNewVehicle(){
   document.getElementById("fGo").onclick=async()=>{
     const v={id:norm(fv("fId")),plate:norm(fv("fPlate")),type:fv("fType"),brand:norm(fv("fBrand")),
       model:norm(fv("fModel")),year:norm(fv("fYear")),vin:norm(fv("fVin")),resp:norm(fv("fResp")),
-      mi:norm(fv("fMi")),miDate:todayUS(),state:"Activo",notes:"",titleLink:"",insLink:"",insExp:""};
+      mi:norm(fv("fMi")),miDate:todayUS(),state:"Activo",notes:norm(f.notes||""),titleLink:"",insLink:"",insExp:""};
     const msg=document.getElementById("fMsg");
     if(!v.id){msg.textContent="⚠️ El ID es obligatorio";return}
     if(DATA.veh.some(x=>x.id===v.id)){msg.textContent="⚠️ Ya existe un vehículo con ese ID";return}
@@ -847,6 +889,11 @@ function renderNewVehicle(){
     const btn=document.getElementById("fGo");btn.disabled=true;btn.innerHTML='<span class="spin"></span>Guardando...';
     try{
       await sendAction({tipo:"addVehicle",vehiculo:v});
+      if(f.tituloFoto&&!DEMO){
+        try{btn.innerHTML='<span class="spin"></span>Guardando el título...';
+          await sendAction({tipo:"uploadDoc",vehiculo:v.id,doc:"titulo",archivo:f.tituloFoto});
+          v.titleLink="✔";}catch(e){}
+      }
       DATA.veh.push(v);
       toast(DEMO?"✔ Vehículo agregado (demo)":"✔ Vehículo guardado en el Sheet");
       FORM={};go("#/vehiculo/"+encodeURIComponent(v.id));
@@ -972,12 +1019,13 @@ function renderTeam(){
     <button class="backbtn" onclick="goBack()">${t("back")}</button>
     <div class="fleethead"><h1>${t("teamTitle")}</h1></div>
     <div class="section"><h3>${t("teamTitle")}<span class="count">${crew.length}</span></h3>
-      <div class="body">${crew.length?`<table><thead><tr><th>${t("thName")}</th><th>${t("thRole")}</th><th>${t("thPhone")}</th><th>${t("thAssigned")}</th><th>${t("thLic")}</th></tr></thead><tbody>${
+      <div class="body">${crew.length?`<table><thead><tr><th>${t("thName")}</th><th>${t("thRole")}</th><th>${t("thPhone")}</th><th>${t("thAssigned")}</th><th>${t("thLic")}</th><th></th></tr></thead><tbody>${
         crew.map(c=>{const ls=licStatus(c);return`<tr>
           <td><b>${esc(c.name)}</b>${/inactivo|inactive/i.test(c.state)?' <span class="st gray">Inactivo</span>':""}</td>
           <td>${esc(c.role)||"—"}</td><td class="mono">${esc(c.phone)||"—"}</td>
           <td class="mono">${c.veh?`<a href="#/vehiculo/${encodeURIComponent(c.veh)}">${esc(c.veh)}</a>`:"—"}</td>
-          <td>${c.licExp?`<span class="st ${ls==="danger"?"danger":ls==="warn"?"warn":"ok"}">${esc(c.licExp)}${ls==="danger"?" · "+t("licExpired"):ls==="warn"?" · "+t("licSoon"):""}</span>`:"—"}</td></tr>`}).join("")
+          <td>${c.licExp?`<span class="st ${ls==="danger"?"danger":ls==="warn"?"warn":"ok"}">${esc(c.licExp)}${ls==="danger"?" · "+t("licExpired"):ls==="warn"?" · "+t("licSoon"):""}</span>`:"—"}</td>
+          <td><button onclick="eliminarPersona('${esc(c.name).replace(/'/g,"\\'")}')" style="background:none;border:0;cursor:pointer;font-size:15px" title="Eliminar">🗑</button></td></tr>`}).join("")
       }</tbody></table>`:`<div class="empty">${t("none")}</div>`}</div>
     </div>
     <div class="formcard frm" style="margin:0">
@@ -995,6 +1043,14 @@ function renderTeam(){
       <button class="sendbtn" id="cGo">Guardar persona</button>
       <div class="dmsg" id="cMsg"></div>
     </div>`;
+  window.eliminarPersona=async(nombre)=>{
+    if(!confirm("¿Eliminar a "+nombre+" de la lista? Su historial de inspecciones y tanqueos NO se borra."))return;
+    try{
+      await sendAction({tipo:"deleteDriver",nombre:nombre});
+      DATA.crew=(DATA.crew||[]).filter(c=>c.name!==nombre);
+      toast("✔ Persona eliminada");render();
+    }catch(e){alert("❌ No se pudo eliminar. Intenta de nuevo.")}
+  };
   document.getElementById("cGo").onclick=async()=>{
     const pers={name:norm(fv("cName")),role:fv("cRole"),phone:norm(fv("cPhone")),veh:fv("cVeh"),licExp:norm(fv("cLic")),state:"Activo"};
     const msg=document.getElementById("cMsg");
@@ -1034,20 +1090,21 @@ function renderFuelReport(){
   });
   const totCost=rows.reduce((a,f)=>a+money(f.cost),0);
   const totGal=rows.reduce((a,f)=>a+(parseFloat(f.gal)||0),0);
+  const totDef=rows.reduce((a,f)=>a+money(f.defCost),0);
   const avg=totGal>0?totCost/totGal:0;
   // agrupar por semana (lunes a domingo)
   const weeks={};
   rows.forEach(f=>{const d=parseDate(f.date);const ws=weekStart(d);const k=toISO(ws);
-    weeks[k]=weeks[k]||{start:ws,cost:0,gal:0,n:0};
-    weeks[k].cost+=money(f.cost);weeks[k].gal+=parseFloat(f.gal)||0;weeks[k].n++});
+    weeks[k]=weeks[k]||{start:ws,cost:0,gal:0,n:0,def:0};
+    weeks[k].cost+=money(f.cost);weeks[k].gal+=parseFloat(f.gal)||0;weeks[k].def+=money(f.defCost);weeks[k].n++});
   const weekRows=Object.values(weeks).sort((a,b)=>b.start-a.start);
   const wkLabel=ws=>{const we=new Date(ws.getTime()+6*864e5);
     const f=d=>d.toLocaleDateString(lang==="es"?"es-CO":"en-US",{month:"short",day:"numeric"});
     return f(ws)+" – "+f(we)};
   // por vehículo
   const byVeh={};
-  rows.forEach(f=>{byVeh[f.vid]=byVeh[f.vid]||{cost:0,gal:0,n:0};
-    byVeh[f.vid].cost+=money(f.cost);byVeh[f.vid].gal+=parseFloat(f.gal)||0;byVeh[f.vid].n++});
+  rows.forEach(f=>{byVeh[f.vid]=byVeh[f.vid]||{cost:0,gal:0,n:0,def:0};
+    byVeh[f.vid].cost+=money(f.cost);byVeh[f.vid].gal+=parseFloat(f.gal)||0;byVeh[f.vid].def+=money(f.defCost);byVeh[f.vid].n++});
   const presets=[["thisWeek",t("prThisWeek")],["lastWeek",t("prLastWeek")],["thisMonth",t("prThisMonth")],["lastMonth",t("prLastMonth")],["d30",t("pr30")],["year",t("prYear")]];
   app.innerHTML=`
     <button class="backbtn" onclick="goBack()">${t("back")}</button>
@@ -1070,15 +1127,16 @@ function renderFuelReport(){
       <div class="kpi"><div class="n">${totGal?totGal.toFixed(1):"0"}</div><div class="l">${t("frGal")}</div></div>
       <div class="kpi"><div class="n">${avg?"$"+avg.toFixed(2):"—"}</div><div class="l">${t("frAvg")}</div></div>
       <div class="kpi"><div class="n">${rows.length}</div><div class="l">${t("frFills")}</div></div>
+      ${totDef?`<div class="kpi"><div class="n">${fmtMoney(totDef)}</div><div class="l">💧 DEF</div></div>`:""}
     </div>
     <div class="section"><h3>${t("frByWeek")}</h3>
-      <div class="body">${weekRows.length?`<table><thead><tr><th>${t("frWeek")}</th><th>${t("frFills")}</th><th>${t("frGal")}</th><th style="text-align:right">${t("frCost")}</th></tr></thead><tbody>${
-        weekRows.map(w=>`<tr><td>${wkLabel(w.start)}</td><td class="mono">${w.n}</td><td class="mono">${w.gal.toFixed(1)}</td><td class="money">${fmtMoney(w.cost)}</td></tr>`).join("")
-      }</tbody><tfoot><tr><td colspan="3">${t("total")}</td><td class="money">${fmtMoney(totCost)}</td></tr></tfoot></table>`:`<div class="empty">${t("none")}</div>`}</div>
+      <div class="body">${weekRows.length?`<table><thead><tr><th>${t("frWeek")}</th><th>${t("frFills")}</th><th>${t("frGal")}</th><th style="text-align:right">💧 DEF</th><th style="text-align:right">${t("frCost")}</th></tr></thead><tbody>${
+        weekRows.map(w=>`<tr><td>${wkLabel(w.start)}</td><td class="mono">${w.n}</td><td class="mono">${w.gal.toFixed(1)}</td><td class="money">${w.def?fmtMoney(w.def):"—"}</td><td class="money">${fmtMoney(w.cost)}</td></tr>`).join("")
+      }</tbody><tfoot><tr><td colspan="4">${t("total")}</td><td class="money">${fmtMoney(totCost)}</td></tr></tfoot></table>`:`<div class="empty">${t("none")}</div>`}</div>
     </div>
     <div class="section"><h3>${t("frByVeh")}</h3>
-      <div class="body">${Object.keys(byVeh).length?`<table><thead><tr><th>${t("frVeh")}</th><th>${t("frFills")}</th><th>${t("frGal")}</th><th style="text-align:right">${t("frCost")}</th></tr></thead><tbody>${
-        Object.entries(byVeh).sort((a,b)=>b[1].cost-a[1].cost).map(([vid,x])=>`<tr><td class="mono"><a href="#/vehiculo/${encodeURIComponent(vid)}">${esc(vid)}</a></td><td class="mono">${x.n}</td><td class="mono">${x.gal.toFixed(1)}</td><td class="money">${fmtMoney(x.cost)}</td></tr>`).join("")
+      <div class="body">${Object.keys(byVeh).length?`<table><thead><tr><th>${t("frVeh")}</th><th>${t("frFills")}</th><th>${t("frGal")}</th><th style="text-align:right">💧 DEF</th><th style="text-align:right">${t("frCost")}</th></tr></thead><tbody>${
+        Object.entries(byVeh).sort((a,b)=>b[1].cost-a[1].cost).map(([vid,x])=>`<tr><td class="mono"><a href="#/vehiculo/${encodeURIComponent(vid)}">${esc(vid)}</a></td><td class="mono">${x.n}</td><td class="mono">${x.gal.toFixed(1)}</td><td class="money">${x.def?fmtMoney(x.def):"—"}</td><td class="money">${fmtMoney(x.cost)}</td></tr>`).join("")
       }</tbody></table>`:`<div class="empty">${t("none")}</div>`}</div>
     </div>
     <div class="section"><h3>${t("secFuel")}<span class="count">${rows.length}</span></h3>
@@ -1092,6 +1150,75 @@ function renderFuelReport(){
     </div>`;
 }
 window.frPreset=frPreset;
+
+/* ---------- escanear título: OCR y llenado automático ---------- */
+const VIN_YEAR={A:2010,B:2011,C:2012,D:2013,E:2014,F:2015,G:2016,H:2017,J:2018,K:2019,L:2020,M:2021,N:2022,P:2023,R:2024,S:2025,T:2026,V:2027,W:2028,X:2029,"1":2001,"2":2002,"3":2003,"4":2004,"5":2005,"6":2006,"7":2007,"8":2008,"9":2009};
+const VIN_MODELOS=[["1FD0X5","Ford","F-550"],["1FDUF5","Ford","F-550"],["1FD0W5","Ford","F-550"],["1FDRF3","Ford","F-350"],["1FT8W3","Ford","F-350"],["1FT7W2","Ford","F-250"],["3C6UR5","RAM","2500"],["3C6TR5","RAM","2500"],["3C63R3","RAM","3500"],["1GC","Chevrolet","Silverado"],["1GT","GMC","Sierra"]];
+function parseTitulo(txt){
+  const T=(txt||"").toUpperCase();
+  const limpio=T.replace(/[^A-Z0-9\s#:.]/g," ");
+  const out={};
+  const vin=(limpio.match(/\b[A-HJ-NPR-Z0-9]{17}\b/)||[])[0];
+  if(vin){
+    out.vin=vin;
+    const y=VIN_YEAR[vin[9]];if(y)out.year=String(y);
+    for(const par of VIN_MODELOS){if(vin.startsWith(par[0])){out.brand=par[1];out.model=par[2];break}}
+  }
+  if(!out.year){const y=T.match(/\b(19[89]\d|20[0-3]\d)\b/);if(y)out.year=y[1]}
+  if(!out.brand){for(const b of ["FORD","CHEVROLET","GMC","DODGE","TOYOTA","NISSAN","FREIGHTLINER","INTERNATIONAL","ISUZU","HINO","RAM"]){if(T.indexOf(b)>-1){out.brand=(b==="GMC"||b==="RAM")?b:b.charAt(0)+b.slice(1).toLowerCase();break}}}
+  const tn=T.match(/TITLE\s*(?:NUMBER|NO|#)?\s*[:.\s]*([0-9]{7,12})/);if(tn)out.titleNo=tn[1];
+  const pl=T.match(/\bPLATE\s+([A-Z][A-Z0-9]{3,7})\b/);if(pl&&!/TYPE|ISSU/.test(pl[1]))out.plate=pl[1];
+  const od=T.match(/ODOMETER[^0-9]{0,25}([0-9][0-9,\.]{2,9})/);if(od)out.mi=od[1].replace(/[^0-9]/g,"");
+  const notas=[];
+  if(out.titleNo)notas.push("Título #"+out.titleNo);
+  if(/REBUILT/.test(T))notas.push("Rebuilt vehicle (según título)");
+  if(notas.length)out.notes=notas.join(" · ");
+  return out;
+}
+let TESS=null;
+function cargarTesseract(){
+  if(TESS)return TESS;
+  TESS=new Promise((res,rej)=>{
+    const sc=document.createElement("script");
+    sc.src="https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.1.0/tesseract.min.js";
+    sc.onload=()=>res(window.Tesseract);sc.onerror=()=>{TESS=null;rej(new Error("cdn"))};
+    document.head.appendChild(sc);
+  });
+  return TESS;
+}
+window.escanearTitulo=function(input){
+  const file=input.files&&input.files[0];
+  if(!file)return;
+  const est=document.getElementById("scanMsg");
+  if(est)est.textContent="📖 Leyendo el título... puede tardar unos segundos";
+  const rd=new FileReader();
+  rd.onload=()=>{
+    const img=new Image();
+    img.onload=async()=>{
+      const c=document.createElement("canvas");
+      const k=Math.min(1,2000/Math.max(img.width,img.height));
+      c.width=img.width*k;c.height=img.height*k;
+      c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+      const dataUrl=c.toDataURL("image/jpeg",0.85);
+      FORM.tituloFoto=dataUrl;
+      try{
+        const Tss=await cargarTesseract();
+        const r=await Tss.recognize(dataUrl,"eng",{logger:m=>{if(m.status==="recognizing text"&&est)est.textContent="📖 Leyendo... "+Math.round(m.progress*100)+"%"}});
+        const d=parseTitulo(r.data.text);
+        let n=0;
+        ["vin","year","brand","model","plate","mi","notes"].forEach(k2=>{if(d[k2]){FORM[k2]=d[k2];n++}});
+        if(/F-550|F-450/.test(FORM.model||""))FORM.type="Bucket Truck";
+        else if(FORM.brand&&!FORM.type)FORM.type="Camioneta";
+        FORM.scanInfo=n?("✅ Título leído — "+n+" datos llenados solos. Revisa, completa lo que falte y Guardar."):"⚠️ No pude leer datos de esa foto. Tómala más de cerca y con buena luz, o llena los campos a mano. La foto sí quedará guardada como título.";
+      }catch(e){
+        FORM.scanInfo="⚠️ No se pudo leer automáticamente — llena los campos a mano. La foto sí quedará guardada como el título.";
+      }
+      render();
+    };
+    img.src=rd.result;
+  };
+  rd.readAsDataURL(file);
+};
 
 /* ==================== MODO CONDUCTOR ==================== */
 function renderDriverHome(){
@@ -1221,6 +1348,16 @@ function renderFuelForm(){
     <div class="dstep"><div class="dl"><span class="num">5</span> Costo total ($)</div>
       <input class="dinput mono" inputmode="decimal" value="${esc(DRV.cost)}" placeholder="Ej: 108.30" oninput="DRV.cost=this.value.replace(/[^0-9.]/g,'')">
     </div>
+    ${(DATA.veh.find(x=>x.id===DRV.veh)&&/bucket/i.test(DATA.veh.find(x=>x.id===DRV.veh).type||"")) ? `
+    <div class="dstep" style="border:2px dashed #6ea8d8;border-radius:12px;padding:10px">
+      <div class="dl"><span class="num" style="background:#2b6cb0">💧</span> ¿Echaste DEF? (opcional)</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div><small>Galones DEF</small>
+          <input class="dinput mono" inputmode="decimal" value="${esc(DRV.defGal||"")}" placeholder="Ej: 2.5" oninput="DRV.defGal=this.value.replace(/[^0-9.]/g,'')"></div>
+        <div><small>Costo DEF ($)</small>
+          <input class="dinput mono" inputmode="decimal" value="${esc(DRV.defCost||"")}" placeholder="Ej: 12.00" oninput="DRV.defCost=this.value.replace(/[^0-9.]/g,'')"></div>
+      </div>
+    </div>`:""}
     <div class="dstep"><div class="dl"><span class="num">6</span> Estación (opcional)</div>
       <input class="dinput" value="${esc(DRV.station)}" placeholder="Ej: Pilot, Wawa..." oninput="DRV.station=this.value">
     </div>
@@ -1246,6 +1383,7 @@ window.sendFuel=async()=>{
   try{
     await sendAction({tipo:"tanqueo",fecha:todayUS(),vehiculo:DRV.veh,conductor:norm(DRV.name),
       millaje:norm(DRV.mi),galones:norm(DRV.gal),costo:norm(DRV.cost),estacion:norm(DRV.station),
+      defGalones:norm(DRV.defGal||""),defCosto:norm(DRV.defCost||""),
       fotos:DRV.photos.filter(Boolean)});
     DRV.sending=false;go("#/ok/tanqueo");
   }catch(e){DRV.sending=false;render();
